@@ -76,10 +76,7 @@ export async function apiFetch<T>(
 
 				logger.error({ zodError: err, url }, `API response validation failed: ${errorDetails}`);
 
-				throw new ValidationError(
-					err,
-					`API response validation failed for ${path}: ${errorDetails}`
-				);
+				throw new ValidationError(err, `The server sent an unexpected response for ${path}.`);
 			}
 			throw err;
 		}

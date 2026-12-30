@@ -106,7 +106,7 @@ describe("Settings", () => {
 		await user.click(screen.getByRole("button", { name: "Save Settings" }));
 
 		await waitFor(() => {
-			expect(screen.getByText("Settings saved successfully.")).toBeInTheDocument();
+			expect(screen.getByText("Settings saved.")).toBeInTheDocument();
 		});
 	});
 

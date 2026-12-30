@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import type { Buildpack } from "../../lib/schemas.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
@@ -41,9 +42,7 @@ export function AppBuildpacks({
 					<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
 				</div>
 			) : error ? (
-				<div className={alertBannerClass("error")}>
-					{error}
-				</div>
+				<div className={alertBannerClass("error")}>{error}</div>
 			) : (
 				<div className="space-y-4">
 					{buildpacks.length > 0 ? (
@@ -76,9 +75,10 @@ export function AppBuildpacks({
 															onClick={() => onRemove(buildpack)}
 															className="text-red-600 hover:text-red-800"
 															title="Remove"
+															aria-label="Remove"
 															type="button"
 														>
-															🗑️
+															<Trash2 className="h-4 w-4" aria-hidden="true" />
 														</button>
 													)}
 												</td>

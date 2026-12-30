@@ -1,3 +1,4 @@
+import { AlertTriangle, SkipForward } from "lucide-react";
 import type { ChecksReport } from "@/lib/schemas.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
@@ -23,7 +24,7 @@ function StatusBanner({ report }: { report: ChecksReport }) {
 	if (disabled) {
 		return (
 			<div className={`flex items-center gap-2 ${alertBannerClass("warning")}`}>
-				<span className="text-warning text-lg">⚠</span>
+				<AlertTriangle className="h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
 				<div>
 					<p className="text-sm font-medium">Zero-downtime deploys are disabled</p>
 					<p className="text-xs opacity-80">
@@ -36,7 +37,7 @@ function StatusBanner({ report }: { report: ChecksReport }) {
 	if (skipped) {
 		return (
 			<div className={`flex items-center gap-2 ${alertBannerClass("warning")}`}>
-				<span className="text-warning text-lg">⏭</span>
+				<SkipForward className="h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
 				<div>
 					<p className="text-sm font-medium">Checks are being skipped</p>
 					<p className="text-xs opacity-80">
@@ -47,14 +48,11 @@ function StatusBanner({ report }: { report: ChecksReport }) {
 		);
 	}
 	return (
-		<div className={`flex items-center gap-2 ${alertBannerClass("success")}`}>
-			<span className="text-success text-lg">✓</span>
-			<div>
-				<p className="text-sm font-medium">Zero-downtime deploys are active</p>
-				<p className="text-xs opacity-80">
-					Dokku will verify containers are responding before switching traffic.
-				</p>
-			</div>
+		<div>
+			<p className="text-sm font-medium">Zero-downtime deploys are active</p>
+			<p className="text-sm text-muted-foreground">
+				Dokku will verify containers are responding before switching traffic.
+			</p>
 		</div>
 	);
 }

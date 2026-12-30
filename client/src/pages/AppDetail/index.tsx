@@ -1215,6 +1215,7 @@ export function AppDetail() {
 				onClose={resetActionDialog}
 				onConfirm={confirmAction}
 				submitting={actionSubmitting}
+				confirmText={pendingAction === "rebuild" ? "Rebuild App" : "Restart App"}
 			>
 				<p>
 					Are you sure you want to {pendingAction} <strong>{app.name}</strong>?

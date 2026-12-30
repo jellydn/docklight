@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import type { PortMapping, ProxyReport } from "../../lib/schemas.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
@@ -94,9 +95,10 @@ export function AppPorts({
 															onClick={() => onRemove(port)}
 															className="text-red-600 hover:text-red-800"
 															title="Remove"
+															aria-label="Remove"
 															type="button"
 														>
-															🗑️
+															<Trash2 className="h-4 w-4" aria-hidden="true" />
 														</button>
 													)}
 												</td>

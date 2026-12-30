@@ -16,8 +16,7 @@ const METRICS: ReadonlyArray<{ key: MetricKey; label: string }> = [
 	{ key: "disk", label: "Disk" },
 ];
 
-const HEALTH_STATUS_LABELS: Record<HealthStatus, string> = {
-	ok: "OK",
+const HEALTH_STATUS_LABELS: Record<Exclude<HealthStatus, "ok">, string> = {
 	warning: "Watch closely",
 	critical: "Critical",
 };
@@ -25,6 +24,7 @@ const HEALTH_STATUS_LABELS: Record<HealthStatus, string> = {
 const MAINTENANCE_ACTIONS: ReadonlyArray<{
 	id: MaintenanceActionId;
 	label: string;
+	confirmText: string;
 	title: string;
 	description: React.ReactNode;
 	visible: (health: ServerHealth) => boolean;
@@ -32,6 +32,7 @@ const MAINTENANCE_ACTIONS: ReadonlyArray<{
 	{
 		id: "cleanup",
 		label: "Clean unused",
+		confirmText: "Run Cleanup",
 		title: "Clean unused Dokku resources",
 		description: (
 			<p className="text-sm text-muted-foreground">
@@ -44,6 +45,7 @@ const MAINTENANCE_ACTIONS: ReadonlyArray<{
 	{
 		id: "purge",
 		label: "Purge build caches",
+		confirmText: "Purge Caches",
 		title: "Purge build caches",
 		description: (
 			<p className="text-sm text-muted-foreground">
@@ -127,9 +129,11 @@ export function ServerHealthCard({
 				</CardHeader>
 				<CardContent>
 					<div className="space-y-4">
-						<div className={healthBannerClass(health.status)}>
-							VPS status: {HEALTH_STATUS_LABELS[health.status]}
-						</div>
+						{health.status !== "ok" && (
+							<div className={healthBannerClass(health.status)}>
+								VPS status: {HEALTH_STATUS_LABELS[health.status]}
+							</div>
+						)}
 						{METRICS.map(({ key, label }) => (
 							<HealthMetricBar
 								key={key}
@@ -149,6 +153,7 @@ export function ServerHealthCard({
 					onClose={() => setActiveActionId(null)}
 					onConfirm={handleConfirm}
 					submitting={submittingAction === activeAction.id}
+					confirmText={activeAction.confirmText}
 				>
 					{activeAction.description}
 				</ConfirmDialog>

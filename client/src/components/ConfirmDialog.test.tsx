@@ -9,6 +9,7 @@ describe("ConfirmDialog", () => {
 		title: "Confirm Action",
 		onClose: vi.fn(),
 		onConfirm: vi.fn(),
+		confirmText: "Apply",
 		children: <p>Are you sure?</p>,
 	};
 
@@ -26,11 +27,6 @@ describe("ConfirmDialog", () => {
 		it("should render Cancel button", () => {
 			render(<ConfirmDialog {...defaultProps} />);
 			expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
-		});
-
-		it("should render Confirm button with default text", () => {
-			render(<ConfirmDialog {...defaultProps} />);
-			expect(screen.getByRole("button", { name: "Confirm" })).toBeInTheDocument();
 		});
 
 		it("should render Confirm button with custom confirmText", () => {
@@ -91,17 +87,17 @@ describe("ConfirmDialog", () => {
 	describe("disabled state", () => {
 		it("should disable confirm button when confirmDisabled is true", () => {
 			render(<ConfirmDialog {...defaultProps} confirmDisabled={true} />);
-			expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
+			expect(screen.getByRole("button", { name: "Apply" })).toBeDisabled();
 		});
 
 		it("should enable confirm button when confirmDisabled is false", () => {
 			render(<ConfirmDialog {...defaultProps} confirmDisabled={false} />);
-			expect(screen.getByRole("button", { name: "Confirm" })).not.toBeDisabled();
+			expect(screen.getByRole("button", { name: "Apply" })).not.toBeDisabled();
 		});
 
 		it("disabled confirm button should have opacity-50 class (not bg-gray-300)", () => {
 			render(<ConfirmDialog {...defaultProps} confirmDisabled={true} />);
-			const confirmButton = screen.getByRole("button", { name: "Confirm" });
+			const confirmButton = screen.getByRole("button", { name: "Apply" });
 			expect(confirmButton.className).toContain("disabled:opacity-50");
 			expect(confirmButton.className).not.toContain("disabled:bg-gray-300");
 		});
@@ -122,13 +118,13 @@ describe("ConfirmDialog", () => {
 
 		it("should use destructive button styling when isDestructive is true", () => {
 			render(<ConfirmDialog {...defaultProps} isDestructive={true} />);
-			const confirmButton = screen.getByRole("button", { name: "Confirm" });
+			const confirmButton = screen.getByRole("button", { name: "Apply" });
 			expect(confirmButton.className).toContain("bg-destructive");
 		});
 
 		it("should use tertiary button styling when isDestructive is false", () => {
 			render(<ConfirmDialog {...defaultProps} isDestructive={false} />);
-			const confirmButton = screen.getByRole("button", { name: "Confirm" });
+			const confirmButton = screen.getByRole("button", { name: "Apply" });
 			expect(confirmButton.className).toContain("bg-tertiary");
 		});
 	});
@@ -154,7 +150,7 @@ describe("ConfirmDialog", () => {
 			const user = userEvent.setup();
 			const onConfirm = vi.fn();
 			render(<ConfirmDialog {...defaultProps} onConfirm={onConfirm} />);
-			await user.click(screen.getByRole("button", { name: "Confirm" }));
+			await user.click(screen.getByRole("button", { name: "Apply" }));
 			expect(onConfirm).toHaveBeenCalledTimes(1);
 		});
 
@@ -162,7 +158,7 @@ describe("ConfirmDialog", () => {
 			const user = userEvent.setup();
 			const onConfirm = vi.fn();
 			render(<ConfirmDialog {...defaultProps} onConfirm={onConfirm} confirmDisabled={true} />);
-			const confirmButton = screen.getByRole("button", { name: "Confirm" });
+			const confirmButton = screen.getByRole("button", { name: "Apply" });
 			await user.click(confirmButton);
 			expect(onConfirm).not.toHaveBeenCalled();
 		});

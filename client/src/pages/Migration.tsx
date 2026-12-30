@@ -150,10 +150,10 @@ export function Migration(): JSX.Element {
 					approved destination list. Verify the destination fingerprint through a trusted console,
 					not an unverified key scan. Do not paste private keys or config values here.
 				</p>
-				<p className="text-sm">
-					Source: {destination.data?.sourceConfigured ? "configured" : "not configured"} ·
-					Destination: {destination.data?.configured ? "saved (hidden)" : "not saved"}
-				</p>
+				<ul className="text-sm">
+					<li>Source: {destination.data?.sourceConfigured ? "configured" : "not configured"}</li>
+					<li>Destination: {destination.data?.configured ? "saved (hidden)" : "not saved"}</li>
+				</ul>
 				<form
 					className="space-y-4"
 					autoComplete="off"
@@ -296,11 +296,12 @@ export function Migration(): JSX.Element {
 					<h2 id="report-heading" className="text-lg font-semibold">
 						Preview: {preview.app}
 					</h2>
-					<p className="text-sm">
-						{preview.configKeyCount} config keys · {preview.databaseServiceCount} database services
-						· {preview.sharedServiceCount} shared services · {preview.failedChecks} incomplete
-						checks
-					</p>
+					<ul className="text-sm">
+						<li>{preview.configKeyCount} config keys</li>
+						<li>{preview.databaseServiceCount} database services</li>
+						<li>{preview.sharedServiceCount} shared services</li>
+						<li>{preview.failedChecks} incomplete checks</li>
+					</ul>
 					<p className="text-sm text-muted-foreground">
 						Only counts and fixed blockers are shown. Hosts, paths, config names/values and database
 						identifiers are excluded.
