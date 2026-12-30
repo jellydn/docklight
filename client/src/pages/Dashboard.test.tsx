@@ -524,6 +524,7 @@ describe("Dashboard", () => {
 	it.each([
 		{
 			buttonLabel: "Purge build caches",
+			confirmLabel: "Purge Caches",
 			endpoint: "/server/purge-cache",
 			successToast: "Build caches purged",
 			response: {
@@ -536,6 +537,7 @@ describe("Dashboard", () => {
 		},
 		{
 			buttonLabel: "Clean unused",
+			confirmLabel: "Run Cleanup",
 			endpoint: "/server/cleanup",
 			successToast: "Cleanup completed",
 			response: {
@@ -547,6 +549,7 @@ describe("Dashboard", () => {
 		},
 	])("should confirm $buttonLabel, call endpoint, and refresh data", async ({
 		buttonLabel,
+		confirmLabel,
 		endpoint,
 		successToast,
 		response,
@@ -587,7 +590,7 @@ describe("Dashboard", () => {
 		const initialCommandsFetches = commandsFetchCount;
 
 		await user.click(screen.getByRole("button", { name: buttonLabel }));
-		await user.click(screen.getByRole("button", { name: "Confirm" }));
+		await user.click(screen.getByRole("button", { name: confirmLabel }));
 
 		await waitFor(() => {
 			expect(apiFetchMock).toHaveBeenCalledWith(
@@ -611,7 +614,7 @@ describe("Dashboard", () => {
 		});
 
 		await user.click(screen.getByRole("button", { name: "Purge build caches" }));
-		await user.click(screen.getByRole("button", { name: "Confirm" }));
+		await user.click(screen.getByRole("button", { name: "Purge Caches" }));
 
 		await waitFor(() => {
 			expect(mockToastContext.addToast).toHaveBeenCalledWith("error", "purge failed");

@@ -81,7 +81,7 @@ export function ScaleDialog({
 			onConfirm={onConfirm}
 			submitting={submitting}
 			submittingText="Applying..."
-			confirmText="Confirm"
+			confirmText="Scale App"
 		>
 			<p className="mb-3">
 				Apply these scaling changes for <strong>{appName}</strong>?

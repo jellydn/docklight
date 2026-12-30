@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import type { DockerOptions } from "../../lib/schemas.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
@@ -41,9 +42,7 @@ export function AppDockerOptions({
 					<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
 				</div>
 			) : error ? (
-				<div className={alertBannerClass("error")}>
-					{error}
-				</div>
+				<div className={alertBannerClass("error")}>{error}</div>
 			) : (
 				<div className="space-y-6">
 					{(["build", "deploy", "run"] as const).map((phase) => {
@@ -77,9 +76,10 @@ export function AppDockerOptions({
 														onClick={() => onRemove(phase, option)}
 														className="text-red-600 hover:text-red-800 ml-4"
 														title="Remove"
+														aria-label="Remove"
 														type="button"
 													>
-														🗑️
+														<Trash2 className="h-4 w-4" aria-hidden="true" />
 													</button>
 												)}
 											</li>

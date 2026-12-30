@@ -203,9 +203,7 @@ export function Settings(): JSX.Element {
 						</div>
 
 						{saveError && <p className="text-red-600 text-sm mb-4">{saveError}</p>}
-						{saveSuccess && (
-							<p className="text-green-600 text-sm mb-4">Settings saved successfully.</p>
-						)}
+						{saveSuccess && <p className="text-green-600 text-sm mb-4">Settings saved.</p>}
 
 						<button
 							type="submit"

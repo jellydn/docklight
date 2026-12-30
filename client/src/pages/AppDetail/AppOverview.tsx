@@ -1,5 +1,4 @@
 import type { AppDetail as AppDetailData } from "../../lib/schemas.js";
-import { statusBadgeClass } from "@/lib/status-styles.js";
 import type { CopySuccess } from "./types.js";
 
 interface AppOverviewProps {
@@ -29,17 +28,10 @@ export function AppOverview({
 	onApplyScale,
 	onDeleteApp,
 }: AppOverviewProps) {
-	const getStatusBadge = () => {
-		return <span className={statusBadgeClass(app.status)}>{app.status}</span>;
-	};
-
 	return (
 		<div className="bg-card rounded-lg border border-border p-6">
 			<h2 className="text-lg font-semibold mb-4">Overview</h2>
 			<div className="space-y-4">
-				<div>
-					<strong className="text-foreground">Status:</strong> {getStatusBadge()}
-				</div>
 				<div>
 					<strong className="text-foreground">Git Remote:</strong>{" "}
 					<code className="bg-muted px-2 py-1 rounded text-sm">{app.gitRemote || "-"}</code>

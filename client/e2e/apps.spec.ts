@@ -130,7 +130,7 @@ test.describe("App lifecycle", () => {
 
     await page.goto("/apps/my-app");
     await page.getByRole("button", { name: "Restart" }).click();
-    await page.getByRole("button", { name: "Confirm" }).click();
+    await page.getByRole("button", { name: "Restart App" }).click();
 
     await expect(page.getByText("Confirm Action")).not.toBeVisible();
   });

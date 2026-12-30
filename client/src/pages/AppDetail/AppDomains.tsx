@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppDomainsProps {
@@ -34,9 +35,7 @@ export function AppDomains({
 					<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
 				</div>
 			) : error ? (
-				<div className={alertBannerClass("error")}>
-					{error}
-				</div>
+				<div className={alertBannerClass("error")}>{error}</div>
 			) : (
 				<>
 					{canModify && (
@@ -87,9 +86,10 @@ export function AppDomains({
 													onClick={() => onRemove(domain)}
 													className="text-red-600 hover:text-red-800"
 													title="Remove"
+													aria-label="Remove"
 													type="button"
 												>
-													🗑️
+													<Trash2 className="h-4 w-4" aria-hidden="true" />
 												</button>
 											)}
 										</td>

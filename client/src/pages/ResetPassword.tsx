@@ -37,7 +37,7 @@ export function ResetPassword(): JSX.Element {
 				method: "POST",
 				body: JSON.stringify({ token, password }),
 			});
-			addToast("success", "Password has been reset successfully. You can now login.");
+			addToast("success", "Password reset. You can now log in.");
 			navigate("/login");
 		} catch (err) {
 			const message = err instanceof Error ? err.message : "Failed to reset password";

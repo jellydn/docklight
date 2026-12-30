@@ -112,7 +112,7 @@ describe("ResetPassword", () => {
 			);
 			expect(mockToastContext.addToast).toHaveBeenCalledWith(
 				"success",
-				expect.stringContaining("successfully")
+				expect.stringContaining("Password reset")
 			);
 			expect(screen.getByText("Mock Login Page")).toBeInTheDocument();
 		});

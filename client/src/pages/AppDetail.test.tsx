@@ -398,7 +398,7 @@ describe("AppDetail", () => {
 			});
 
 			await user.click(screen.getByText("Restart"));
-			const confirmButton = screen.getByRole("button", { name: "Confirm" });
+			const confirmButton = screen.getByRole("button", { name: "Restart App" });
 			await user.click(confirmButton);
 
 			await waitFor(() => {
@@ -455,7 +455,7 @@ describe("AppDetail", () => {
 			await user.type(countInputs[0], "2");
 			await user.click(screen.getByText("Apply Scaling"));
 			const scaleDialog = await screen.findByRole("dialog", { name: "Confirm Scale" });
-			const confirmButton = within(scaleDialog).getByRole("button", { name: "Confirm" });
+			const confirmButton = within(scaleDialog).getByRole("button", { name: "Scale App" });
 			await user.click(confirmButton);
 
 			await waitFor(() => {

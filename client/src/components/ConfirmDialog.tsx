@@ -11,7 +11,7 @@ interface ConfirmDialogProps {
 	confirmDisabled?: boolean;
 	submitting?: boolean;
 	submittingText?: string;
-	confirmText?: string;
+	confirmText: string;
 	isDestructive?: boolean;
 	children: ReactNode;
 }
@@ -24,7 +24,7 @@ export function ConfirmDialog({
 	confirmDisabled = false,
 	submitting = false,
 	submittingText = "Processing...",
-	confirmText = "Confirm",
+	confirmText,
 	isDestructive = false,
 	children,
 }: ConfirmDialogProps) {
