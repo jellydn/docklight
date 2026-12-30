@@ -502,7 +502,7 @@ describe("Databases", () => {
 
 			const redisSection = screen
 				.getByText("redis-cache")
-				.closest(".border.border-border.rounded-md.p-4.mb-4");
+				.closest("section");
 			expect(redisSection).toBeInTheDocument();
 			if (!redisSection) return;
 			const redisSectionEl = redisSection as HTMLElement;

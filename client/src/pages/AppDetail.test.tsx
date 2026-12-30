@@ -130,7 +130,7 @@ describe("AppDetail", () => {
 			const overviewTabs = screen.getAllByText("Overview");
 			expect(overviewTabs.length).toBeGreaterThan(0);
 			expect(screen.getByText("Config")).toBeInTheDocument();
-			expect(screen.getByText("Domains")).toBeInTheDocument();
+			expect(screen.getByRole("button", { name: "Domains" })).toBeInTheDocument();
 			expect(screen.getByText("Logs")).toBeInTheDocument();
 			expect(screen.getByText("SSL")).toBeInTheDocument();
 		});
@@ -246,7 +246,7 @@ describe("AppDetail", () => {
 		);
 
 		await waitFor(() => {
-			expect(screen.getByText("Danger Zone")).toBeInTheDocument();
+			expect(screen.getByRole("heading", { name: "Delete app" })).toBeInTheDocument();
 			expect(screen.getByRole("button", { name: "Delete App" })).toBeInTheDocument();
 		});
 	});
@@ -527,10 +527,10 @@ describe("AppDetail", () => {
 			);
 
 			await waitFor(() => {
-				expect(screen.getByText("Domains")).toBeInTheDocument();
+				expect(screen.getByRole("button", { name: "Domains" })).toBeInTheDocument();
 			});
 
-			await user.click(screen.getByText("Domains"));
+			await user.click(screen.getByRole("button", { name: "Domains" }));
 
 			await waitFor(() => {
 				expect(screen.getByPlaceholderText("example.com")).toBeInTheDocument();
