@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import { badgeClass } from "@/lib/status-styles.js";
 import { cn } from "@/lib/utils";
 import type { RefObject } from "react";
@@ -48,26 +50,22 @@ export function AppLogs({
 				<h2 className="text-lg font-semibold">Logs</h2>
 				<div className="flex flex-wrap items-center gap-3">
 					{getConnectionStatusBadge()}
-					<select
+					<NativeSelect
 						value={lineCount}
 						onChange={(e) => onLineCountChange(parseInt(e.target.value, 10))}
-						className="border rounded px-2 py-1"
+						className="w-auto"
 					>
 						<option value={100}>100 lines</option>
 						<option value={500}>500 lines</option>
 						<option value={1000}>1000 lines</option>
-					</select>
-					<button
-						onClick={onAutoScrollToggle}
-						className="px-3 py-1 border rounded hover:bg-accent"
-						type="button"
-					>
+					</NativeSelect>
+					<Button onClick={onAutoScrollToggle} variant="outline" size="sm" type="button">
 						{autoScroll ? "Auto-scroll: ON" : "Auto-scroll: OFF"}
-					</button>
+					</Button>
 				</div>
 			</div>
-			<div className="bg-gray-900 rounded p-4 h-96 overflow-y-auto">
-				<pre ref={logsEndRef} className="text-green-400 font-mono text-sm whitespace-pre-wrap">
+			<div className="bg-muted rounded p-4 h-96 overflow-y-auto">
+				<pre ref={logsEndRef} className="text-foreground font-mono text-sm whitespace-pre-wrap">
 					{(() => {
 						if (logs.length > 0) return logs.join("\n");
 						if (connectionStatus === "connected") return "Waiting for logs...";

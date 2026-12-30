@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import type { GitInfo } from "@/lib/schemas.js";
 import { formatDeployTime } from "@/lib/utils.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
@@ -68,17 +70,13 @@ export function AppGit({
 					<div className={alertBannerClass("error")}>
 						<p>{error}</p>
 						{onUnlock && isLockedError(error) && (
-							<button
-								type="button"
-								onClick={onUnlock}
-								className="mt-3 bg-destructive text-destructive-foreground px-4 py-2 rounded hover:bg-destructive/90"
-							>
+							<Button type="button" variant="destructive" onClick={onUnlock} className="mt-3">
 								Unlock App
-							</button>
+							</Button>
 						)}
 					</div>
 				) : gitInfo ? (
-					<div className="divide-y divide-gray-100">
+					<div className="divide-y divide-border">
 						<InfoRow label="Branch">
 							<code className="bg-muted px-2 py-0.5 rounded text-xs font-mono">{deployBranch}</code>
 						</InfoRow>
@@ -119,13 +117,13 @@ export function AppGit({
 							>
 								Repository URL
 							</label>
-							<input
+							<Input
 								id="git-repo-url"
 								type="text"
 								value={repoUrl}
 								onChange={(e) => setRepoUrl(e.target.value)}
 								placeholder="https://github.com/user/repo.git"
-								className="w-full max-w-lg border rounded px-3 py-2"
+								className="max-w-lg"
 							/>
 							<p className="mt-1 text-xs text-muted-foreground/60">
 								HTTPS, SSH (
@@ -140,26 +138,22 @@ export function AppGit({
 							>
 								Branch
 							</label>
-							<input
+							<Input
 								id="git-branch"
 								type="text"
 								value={branch}
 								onChange={(e) => setBranch(e.target.value)}
 								placeholder={deployBranch !== "-" ? deployBranch : "main"}
-								className="w-full max-w-xs border rounded px-3 py-2"
+								className="max-w-xs"
 							/>
 							<p className="mt-1 text-xs text-muted-foreground/60">
 								Defaults to the configured deploy branch
 							</p>
 						</div>
 						<div className="pt-2">
-							<button
-								type="submit"
-								disabled={syncing || !repoUrl.trim()}
-								className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
-							>
+							<Button type="submit" disabled={syncing || !repoUrl.trim()}>
 								{syncing ? "Deploying..." : "Deploy"}
-							</button>
+							</Button>
 						</div>
 					</form>
 				</div>

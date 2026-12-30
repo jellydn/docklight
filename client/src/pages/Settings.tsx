@@ -6,6 +6,9 @@ import { queryClient } from "@/lib/query-client.js";
 import { queryKeys } from "@/lib/query-keys.js";
 import { ServerSettingsSchema, type ServerSettings } from "@/lib/schemas.js";
 import { useAuth } from "@/contexts/auth-context.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 
 const LOG_LEVELS = ["fatal", "error", "warn", "info", "debug", "trace"];
 
@@ -123,7 +126,7 @@ export function Settings(): JSX.Element {
 									<label htmlFor="ssh-target" className="block text-sm font-medium mb-1">
 										SSH Target
 									</label>
-									<input
+									<Input
 										id="ssh-target"
 										type="text"
 										value={form.dokkuSshTarget}
@@ -133,7 +136,7 @@ export function Settings(): JSX.Element {
 												dokkuSshTarget: e.target.value,
 											}))
 										}
-										className="w-full px-3 py-2 border border-border rounded-md text-sm font-mono"
+										className="w-full font-mono"
 										placeholder="dokku@your-server-ip"
 										autoComplete="off"
 									/>
@@ -145,7 +148,7 @@ export function Settings(): JSX.Element {
 									<label htmlFor="ssh-key-path" className="block text-sm font-medium mb-1">
 										SSH Key Path
 									</label>
-									<input
+									<Input
 										id="ssh-key-path"
 										type="text"
 										value={form.dokkuSshKeyPath}
@@ -155,7 +158,7 @@ export function Settings(): JSX.Element {
 												dokkuSshKeyPath: e.target.value,
 											}))
 										}
-										className="w-full px-3 py-2 border border-border rounded-md text-sm font-mono"
+										className="w-full font-mono"
 										placeholder="/app/.ssh/id_ed25519"
 										autoComplete="off"
 									/>
@@ -164,14 +167,14 @@ export function Settings(): JSX.Element {
 									</p>
 								</div>
 								<div className="flex items-center gap-3 mt-2">
-									<button
+									<Button
 										type="button"
 										onClick={handleTestConnection}
 										disabled={!form.dokkuSshTarget || testingConnection}
-										className="px-4 py-2 bg-muted text-foreground rounded-md hover:bg-accent text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+										variant="secondary"
 									>
 										{testingConnection ? "Testing..." : "Test Connection"}
-									</button>
+									</Button>
 								</div>
 							</div>
 						</div>
@@ -182,7 +185,7 @@ export function Settings(): JSX.Element {
 								<label htmlFor="log-level" className="block text-sm font-medium mb-1">
 									Log Level
 								</label>
-								<select
+								<NativeSelect
 									id="log-level"
 									value={form.logLevel}
 									onChange={(e) =>
@@ -191,27 +194,23 @@ export function Settings(): JSX.Element {
 											logLevel: e.target.value as ServerSettings["logLevel"],
 										}))
 									}
-									className="w-full sm:w-48 px-3 py-2 border border-border rounded-md text-sm"
+									className="w-full sm:w-48"
 								>
 									{LOG_LEVELS.map((level) => (
 										<option key={level} value={level}>
 											{level}
 										</option>
 									))}
-								</select>
+								</NativeSelect>
 							</div>
 						</div>
 
-						{saveError && <p className="text-red-600 text-sm mb-4">{saveError}</p>}
-						{saveSuccess && <p className="text-green-600 text-sm mb-4">Settings saved.</p>}
+						{saveError && <p className="text-destructive text-sm mb-4">{saveError}</p>}
+						{saveSuccess && <p className="text-success text-sm mb-4">Settings saved.</p>}
 
-						<button
-							type="submit"
-							disabled={updateMutation.isPending}
-							className="px-4 py-2 bg-tertiary text-tertiary-foreground rounded-md hover:bg-tertiary/90 text-sm disabled:opacity-50"
-						>
+						<Button type="submit" disabled={updateMutation.isPending}>
 							{updateMutation.isPending ? "Saving…" : "Save Settings"}
-						</button>
+						</Button>
 					</fieldset>
 				</form>
 			)}

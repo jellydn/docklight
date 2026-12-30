@@ -1,4 +1,5 @@
 import { AlertTriangle, SkipForward } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { ChecksReport } from "@/lib/schemas.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
@@ -106,23 +107,23 @@ export function AppChecks({
 								</p>
 							</div>
 							{isEnabled ? (
-								<button
+								<Button
 									type="button"
 									onClick={onDisable}
 									disabled={disabling}
-									className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+									className="whitespace-nowrap"
 								>
 									{disabling ? "Disabling..." : "Disable"}
-								</button>
+								</Button>
 							) : (
-								<button
+								<Button
 									type="button"
 									onClick={onEnable}
 									disabled={enabling}
-									className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+									className="whitespace-nowrap"
 								>
 									{enabling ? "Enabling..." : "Enable"}
-								</button>
+								</Button>
 							)}
 						</div>
 
@@ -133,14 +134,14 @@ export function AppChecks({
 									Skip the default wait period and custom checks for the next deploy.
 								</p>
 							</div>
-							<button
+							<Button
 								type="button"
 								onClick={onSkip}
 								disabled={skipping || isSkipAll}
-								className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+								className="whitespace-nowrap"
 							>
 								{skipping ? "Skipping..." : "Skip"}
-							</button>
+							</Button>
 						</div>
 
 						<div className="flex items-start gap-4">
@@ -150,14 +151,14 @@ export function AppChecks({
 									Manually run health checks against the live app containers.
 								</p>
 							</div>
-							<button
+							<Button
 								type="button"
 								onClick={onRun}
 								disabled={running}
-								className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+								className="whitespace-nowrap"
 							>
 								{running ? "Running..." : "Run"}
-							</button>
+							</Button>
 						</div>
 					</div>
 				</div>

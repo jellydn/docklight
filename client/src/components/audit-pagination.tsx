@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { ITEMS_PER_PAGE } from "../lib/constants.js";
 
 interface AuditPaginationProps {
@@ -18,22 +19,25 @@ export function AuditPagination({ total, offset, setOffset }: AuditPaginationPro
 	return (
 		<div className="bg-muted/50 px-4 py-3 flex items-center justify-between border-t border-border">
 			<div className="flex-1 flex justify-between sm:hidden">
-				<button
+				<Button
 					onClick={handlePrevious}
 					disabled={offset === 0}
-					className="px-4 py-2 border border-border rounded-md text-sm font-medium text-foreground bg-card hover:bg-muted/50 disabled:opacity-50 disabled:text-muted-foreground/50 disabled:cursor-not-allowed"
+					variant="outline"
+					size="sm"
 					type="button"
 				>
 					Previous
-				</button>
-				<button
+				</Button>
+				<Button
 					onClick={handleNext}
 					disabled={offset + ITEMS_PER_PAGE >= total}
-					className="ml-3 px-4 py-2 border border-border rounded-md text-sm font-medium text-foreground bg-card hover:bg-muted/50 disabled:opacity-50 disabled:text-muted-foreground/50 disabled:cursor-not-allowed"
+					variant="outline"
+					size="sm"
+					className="ml-3"
 					type="button"
 				>
 					Next
-				</button>
+				</Button>
 			</div>
 			<div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
 				<div>
@@ -45,25 +49,29 @@ export function AuditPagination({ total, offset, setOffset }: AuditPaginationPro
 				</div>
 				<div>
 					<nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
-						<button
+						<Button
 							onClick={handlePrevious}
 							disabled={offset === 0}
-							className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-border bg-card text-sm font-medium text-muted-foreground hover:bg-muted/50 disabled:opacity-50 disabled:text-muted-foreground/50 disabled:cursor-not-allowed"
+							variant="outline"
+							size="sm"
+							className="relative rounded-r-none"
 							type="button"
 						>
 							Previous
-						</button>
+						</Button>
 						<span className="relative inline-flex items-center px-4 py-2 border border-border bg-card text-sm font-medium text-foreground">
 							Page {currentPage} of {totalPages}
 						</span>
-						<button
+						<Button
 							onClick={handleNext}
 							disabled={offset + ITEMS_PER_PAGE >= total}
-							className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-border bg-card text-sm font-medium text-muted-foreground hover:bg-muted/50 disabled:opacity-50 disabled:text-muted-foreground/50 disabled:cursor-not-allowed"
+							variant="outline"
+							size="sm"
+							className="relative rounded-l-none"
 							type="button"
 						>
 							Next
-						</button>
+						</Button>
 					</nav>
 				</div>
 			</div>

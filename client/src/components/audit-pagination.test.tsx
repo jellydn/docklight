@@ -158,11 +158,11 @@ describe("AuditPagination", () => {
 			expect(wrapper?.className).not.toContain("border-gray-200");
 		});
 
-		it("Previous buttons should use bg-card class (not bg-white)", () => {
+		it("Previous buttons should use bg-background class (not bg-white)", () => {
 			render(<AuditPagination total={100} offset={ITEMS_PER_PAGE} setOffset={vi.fn()} />);
 			const prevButtons = screen.getAllByRole("button", { name: "Previous" });
 			for (const btn of prevButtons) {
-				expect(btn.className).toContain("bg-card");
+				expect(btn.className).toContain("bg-background");
 				expect(btn.className).not.toContain("bg-white");
 			}
 		});

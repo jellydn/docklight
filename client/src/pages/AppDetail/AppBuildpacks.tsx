@@ -1,5 +1,7 @@
 import { Trash2 } from "lucide-react";
 import type { Buildpack } from "../../lib/schemas.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppBuildpacksProps {
@@ -71,15 +73,17 @@ export function AppBuildpacks({
 												</td>
 												<td className="px-3 py-2 text-right">
 													{canModify && (
-														<button
+														<Button
+															variant="ghost"
+															size="icon"
 															onClick={() => onRemove(buildpack)}
-															className="text-red-600 hover:text-red-800"
+															className="text-destructive hover:text-destructive"
 															title="Remove"
 															aria-label="Remove"
 															type="button"
 														>
 															<Trash2 className="h-4 w-4" aria-hidden="true" />
-														</button>
+														</Button>
 													)}
 												</td>
 											</tr>
@@ -88,14 +92,16 @@ export function AppBuildpacks({
 								</table>
 							</div>
 							{canModify && (
-								<button
+								<Button
+									variant="ghost"
+									size="sm"
 									onClick={onClearAll}
 									disabled={clearSubmitting}
-									className="text-red-600 hover:text-red-800 text-sm"
+									className="text-destructive hover:text-destructive"
 									type="button"
 								>
 									Clear All
-								</button>
+								</Button>
 							)}
 						</>
 					) : (
@@ -106,31 +112,26 @@ export function AppBuildpacks({
 						<div className="pt-4 border-t">
 							<h3 className="text-sm font-medium text-foreground mb-3">Add Buildpack</h3>
 							<div className="flex flex-col sm:flex-row gap-2 mb-2">
-								<input
+								<Input
 									type="text"
 									placeholder="Buildpack URL (e.g., https://github.com/heroku/heroku-buildpack-nodejs)"
 									value={newUrl}
 									onChange={(e) => onUrlChange(e.target.value)}
-									className="flex-1 border rounded px-3 py-2"
+									className="flex-1"
 									aria-label="Buildpack URL"
 								/>
-								<input
+								<Input
 									type="number"
 									placeholder="Index (optional)"
 									value={newIndex}
 									onChange={(e) => onIndexChange(e.target.value)}
 									min="1"
-									className="w-32 border rounded px-3 py-2"
+									className="w-32"
 									aria-label="Buildpack index"
 								/>
-								<button
-									onClick={onAdd}
-									disabled={!newUrl || submitting}
-									className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
-									type="button"
-								>
+								<Button onClick={onAdd} disabled={!newUrl || submitting} type="button">
 									Add
-								</button>
+								</Button>
 							</div>
 						</div>
 					)}

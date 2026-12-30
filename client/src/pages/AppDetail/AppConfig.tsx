@@ -1,5 +1,7 @@
 import { Trash2 } from "lucide-react";
 import type { ConfigVars } from "../../lib/schemas.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppConfigProps {
@@ -51,30 +53,25 @@ export function AppConfig({
 						<div className="mb-6">
 							<h3 className="text-sm font-medium text-foreground mb-2">Add New Variable</h3>
 							<div className="flex flex-col sm:flex-row gap-2">
-								<input
+								<Input
 									type="text"
 									placeholder="Key"
 									value={newKey}
 									onChange={(e) => onKeyChange(e.target.value)}
-									className="flex-1 border rounded px-3 py-2"
+									className="flex-1"
 									aria-label="Config variable key"
 								/>
-								<input
+								<Input
 									type="text"
 									placeholder="Value"
 									value={newValue}
 									onChange={(e) => onValueChange(e.target.value)}
-									className="flex-1 border rounded px-3 py-2"
+									className="flex-1"
 									aria-label="Config variable value"
 								/>
-								<button
-									onClick={onAdd}
-									disabled={!newKey || !newValue || submitting}
-									className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
-									type="button"
-								>
+								<Button onClick={onAdd} disabled={!newKey || !newValue || submitting} type="button">
 									Set
-								</button>
+								</Button>
 							</div>
 						</div>
 					)}
@@ -110,15 +107,17 @@ export function AppConfig({
 											</td>
 											<td className="px-4 py-2 text-right">
 												{canModify && (
-													<button
+													<Button
 														onClick={() => onRemove(key)}
-														className="text-red-600 hover:text-red-800"
+														variant="ghost"
+														size="icon"
+														className="text-destructive hover:text-destructive"
 														title="Remove"
 														aria-label="Remove"
 														type="button"
 													>
 														<Trash2 className="h-4 w-4" aria-hidden="true" />
-													</button>
+													</Button>
 												)}
 											</td>
 										</tr>

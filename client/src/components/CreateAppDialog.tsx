@@ -10,6 +10,7 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useStreamingAction } from "../hooks/use-streaming-action.js";
 import { apiFetch } from "../lib/api.js";
 import { CreateAppResultSchema } from "../lib/schemas.js";
@@ -165,7 +166,7 @@ export function CreateAppDialog({ open, onOpenChange, onCreated }: CreateAppDial
 									disabled={loading}
 									autoFocus
 								/>
-								{error && <p className="text-sm text-red-500">{error}</p>}
+								{error && <p className="text-sm text-destructive">{error}</p>}
 							</div>
 
 							<div className="border-t pt-4">
@@ -182,7 +183,7 @@ export function CreateAppDialog({ open, onOpenChange, onCreated }: CreateAppDial
 							</div>
 
 							{showAdvanced && (
-								<div className="space-y-4 pl-4 border-l-2 border-gray-200">
+								<div className="space-y-4">
 									<div>
 										<label htmlFor="deploy-branch" className="block text-sm font-medium mb-1">
 											Deploy Branch
@@ -216,18 +217,18 @@ export function CreateAppDialog({ open, onOpenChange, onCreated }: CreateAppDial
 										<label htmlFor="builder" className="block text-sm font-medium mb-1">
 											Builder
 										</label>
-										<select
+										<NativeSelect
 											id="builder"
 											value={builder}
 											onChange={(e) => setBuilder(e.target.value)}
 											disabled={loading}
-											className="w-full max-w-md border rounded px-3 py-2"
+											className="w-full max-w-md"
 										>
 											<option value="">Auto-detect</option>
 											<option value="herokuish">Herokuish</option>
 											<option value="dockerfile">Dockerfile</option>
 											<option value="pack">Cloud Native Buildpacks (pack)</option>
-										</select>
+										</NativeSelect>
 									</div>
 								</div>
 							)}
@@ -248,7 +249,7 @@ export function CreateAppDialog({ open, onOpenChange, onCreated }: CreateAppDial
 							<DialogDescription>
 								Your app "{createdAppName}" has been created successfully.
 								{advancedWarning && (
-									<span className="block mt-2 text-amber-600">Warning: {advancedWarning}</span>
+									<span className="block mt-2 text-warning">Warning: {advancedWarning}</span>
 								)}
 							</DialogDescription>
 						</DialogHeader>

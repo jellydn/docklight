@@ -1,4 +1,6 @@
 import type { NetworkReport } from "../../lib/schemas.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppNetworkProps {
@@ -48,9 +50,7 @@ export function AppNetwork({
 					<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
 				</div>
 			) : error ? (
-				<div className={alertBannerClass("error")}>
-					{error}
-				</div>
+				<div className={alertBannerClass("error")}>{error}</div>
 			) : (
 				<div className="space-y-4">
 					<p className="text-sm text-muted-foreground mb-4">
@@ -70,30 +70,32 @@ export function AppNetwork({
 									<span className="font-medium text-foreground">{key}</span>
 									{isEditing && canModify ? (
 										<div className="flex items-center gap-2 mt-2">
-											<input
+											<Input
 												type="text"
 												value={editValue}
 												onChange={(e) => onValueChange(e.target.value)}
 												placeholder="true/false or value"
-												className="border rounded px-3 py-1 text-sm"
+												className="w-auto"
 												aria-label={`Edit ${key}`}
 											/>
-											<button
+											<Button
 												onClick={() => onSave(key)}
 												disabled={submitting}
-												className="bg-tertiary text-tertiary-foreground px-3 py-1 rounded text-sm hover:bg-tertiary/90 disabled:opacity-50"
+												size="sm"
 												type="button"
 											>
 												Save
-											</button>
-											<button
+											</Button>
+											<Button
 												onClick={onCancelEdit}
 												disabled={submitting}
-												className="text-muted-foreground px-3 py-1 rounded text-sm hover:bg-accent"
+												variant="ghost"
+												size="sm"
+												className="text-muted-foreground"
 												type="button"
 											>
 												Cancel
-											</button>
+											</Button>
 										</div>
 									) : (
 										<div className="flex items-center gap-2 mt-1">
@@ -103,23 +105,27 @@ export function AppNetwork({
 												<span className="text-foreground font-mono text-sm">{value}</span>
 											)}
 											{canModify && (
-												<button
+												<Button
 													onClick={() => onStartEdit(key, value)}
-													className="text-primary hover:text-primary text-sm"
+													variant="ghost"
+													size="sm"
+													className="text-primary hover:text-primary"
 													type="button"
 												>
 													{isNotSet ? "Set" : "Edit"}
-												</button>
+												</Button>
 											)}
 											{canModify && !isNotSet && (
-												<button
+												<Button
 													onClick={() => onClear(key)}
 													disabled={submitting}
-													className="text-red-600 hover:text-red-800 text-sm"
+													variant="ghost"
+													size="sm"
+													className="text-destructive hover:text-destructive"
 													type="button"
 												>
 													Clear
-												</button>
+												</Button>
 											)}
 										</div>
 									)}

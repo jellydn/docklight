@@ -2,6 +2,8 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState, type JSX } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { apiFetch } from "@/lib/api.js";
 import { PermissionSchema, type Permission, type User } from "@/lib/schemas.js";
 import { queryClient } from "@/lib/query-client.js";
@@ -94,7 +96,7 @@ export function PermissionsEditor({ user, onClose }: PermissionsEditorProps): JS
 							key={permission.clientId}
 							className="grid grid-cols-1 lg:grid-cols-[1fr_1fr_1fr_2fr_auto] gap-2"
 						>
-							<select
+							<NativeSelect
 								aria-label={`Resource ${index + 1}`}
 								value={permission.resource}
 								onChange={(event) =>
@@ -103,15 +105,14 @@ export function PermissionsEditor({ user, onClose }: PermissionsEditorProps): JS
 										scope: null,
 									})
 								}
-								className="px-3 py-2 border border-border rounded-md bg-background"
 							>
 								<option value="apps">Apps</option>
 								<option value="databases">Databases</option>
 								<option value="plugins">Plugins</option>
 								<option value="config">Global configuration</option>
 								<option value="users">Users</option>
-							</select>
-							<select
+							</NativeSelect>
+							<NativeSelect
 								aria-label={`Action ${index + 1}`}
 								value={permission.action}
 								onChange={(event) =>
@@ -119,14 +120,13 @@ export function PermissionsEditor({ user, onClose }: PermissionsEditorProps): JS
 										action: event.target.value as EditablePermission["action"],
 									})
 								}
-								className="px-3 py-2 border border-border rounded-md bg-background"
 							>
 								<option value="create">Create</option>
 								<option value="read">Read</option>
 								<option value="update">Update</option>
 								<option value="delete">Delete</option>
-							</select>
-							<select
+							</NativeSelect>
+							<NativeSelect
 								aria-label={`Effect ${index + 1}`}
 								value={permission.effect}
 								onChange={(event) =>
@@ -134,18 +134,16 @@ export function PermissionsEditor({ user, onClose }: PermissionsEditorProps): JS
 										effect: event.target.value as EditablePermission["effect"],
 									})
 								}
-								className="px-3 py-2 border border-border rounded-md bg-background"
 							>
 								<option value="allow">Allow</option>
 								<option value="deny">Deny</option>
-							</select>
-							<input
+							</NativeSelect>
+							<Input
 								aria-label={`Resource scope ${index + 1}`}
 								value={permission.scope ?? ""}
 								disabled={permission.resource === "config"}
 								onChange={(event) => updatePermission(index, { scope: event.target.value || null })}
 								placeholder="All resources of this type"
-								className="px-3 py-2 border border-border rounded-md bg-background"
 							/>
 							<Button
 								type="button"

@@ -1,4 +1,5 @@
 import { ConfirmDialog } from "@/components/ConfirmDialog.js";
+import { Input } from "@/components/ui/input";
 
 interface DeleteAppDialogProps {
 	visible: boolean;
@@ -42,13 +43,12 @@ export function DeleteAppDialog({
 				>
 					Type <strong>{appName}</strong> to confirm
 				</label>
-				<input
+				<Input
 					id="confirmDeleteName"
 					type="text"
 					value={confirmName}
 					onChange={(e) => onConfirmNameChange(e.target.value)}
 					placeholder="Enter app name"
-					className="w-full border rounded px-3 py-2"
 					aria-label="Confirm app name"
 				/>
 			</div>

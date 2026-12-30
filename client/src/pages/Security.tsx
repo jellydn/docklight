@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState, type FormEvent, type JSX } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ToastProvider";
 import { apiFetch } from "@/lib/api.js";
 import { queryClient } from "@/lib/query-client.js";
@@ -114,7 +115,7 @@ export function Security(): JSX.Element {
 							Manual key: <code className="text-foreground">{setup.secret}</code>
 						</p>
 						<form onSubmit={verifySetup} className="flex flex-col sm:flex-row gap-3">
-							<input
+							<Input
 								aria-label="Authenticator code"
 								inputMode="numeric"
 								autoComplete="one-time-code"
@@ -122,7 +123,7 @@ export function Security(): JSX.Element {
 								maxLength={6}
 								value={code}
 								onChange={(event) => setCode(event.target.value)}
-								className="px-3 py-2 border border-border rounded-md"
+								className="sm:w-auto"
 								placeholder="123456"
 								required
 							/>
@@ -153,13 +154,13 @@ export function Security(): JSX.Element {
 							Confirm your password to disable two-factor authentication
 						</label>
 						<div className="flex flex-col sm:flex-row gap-3">
-							<input
+							<Input
 								id="disable-2fa-password"
 								type="password"
 								autoComplete="current-password"
 								value={password}
 								onChange={(event) => setPassword(event.target.value)}
-								className="px-3 py-2 border border-border rounded-md flex-1"
+								className="flex-1"
 								required
 							/>
 							<Button type="submit" variant="destructive" disabled={disableMutation.isPending}>
