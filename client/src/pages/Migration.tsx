@@ -123,7 +123,7 @@ export function Migration(): JSX.Element {
 	return (
 		<div className="space-y-6">
 			<div>
-				<h1 className="text-2xl font-bold">App migration</h1>
+				<h1 className="page-title">App migration</h1>
 				<p className="mt-1 text-muted-foreground">
 					Prepare one app for a new VPS. This release is read-only on both hosts.
 				</p>

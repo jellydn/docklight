@@ -188,7 +188,7 @@ describe("Users", () => {
 		expect(tableWrapper).toBeInTheDocument();
 	});
 
-	it("should use min-w-full on the table for responsive layout", async () => {
+	it("should use the shared data-table style (min-w-full) on the table", async () => {
 		apiFetchMock.mockResolvedValue(mockUsers);
 
 		renderWithProviders(<Users />);
@@ -198,6 +198,6 @@ describe("Users", () => {
 		});
 
 		const table = document.querySelector("table");
-		expect(table).toHaveClass("min-w-full");
+		expect(table).toHaveClass("data-table");
 	});
 });

@@ -233,7 +233,7 @@ export function Databases() {
 
 	return (
 		<div>
-			<h1 className="text-2xl font-bold mb-6">Databases</h1>
+			<h1 className="page-title mb-6">Databases</h1>
 
 			{/* Install Plugin Guide */}
 			{databases.length === 0 && (

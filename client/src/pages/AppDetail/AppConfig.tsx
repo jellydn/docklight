@@ -78,25 +78,23 @@ export function AppConfig({
 
 					{Object.keys(configVars).length > 0 ? (
 						<div className="overflow-x-auto">
-							<table className="min-w-full divide-y divide-border">
+							<table className="data-table">
 								<thead>
 									<tr>
-										<th className="px-4 py-2 text-left text-sm font-medium text-foreground">Key</th>
-										<th className="px-4 py-2 text-left text-sm font-medium text-foreground">
-											Value
-										</th>
-										<th className="px-4 py-2">
+										<th>Key</th>
+										<th>Value</th>
+										<th>
 											<span className="sr-only">Actions</span>
 										</th>
 									</tr>
 								</thead>
-								<tbody className="divide-y divide-border">
+								<tbody>
 									{Object.entries(configVars).map(([key, value]) => (
 										<tr key={key}>
-											<td className="px-4 py-2">
+											<td>
 												<code className="bg-muted px-2 py-1 rounded text-sm">{key}</code>
 											</td>
-											<td className="px-4 py-2">
+											<td>
 												<button
 													onClick={() => onToggleVisibility(key)}
 													className="font-mono text-sm cursor-pointer hover:text-tertiary"
@@ -105,7 +103,7 @@ export function AppConfig({
 													{visibleValues.has(key) ? value : "••••••"}
 												</button>
 											</td>
-											<td className="px-4 py-2 text-right">
+											<td className="text-right">
 												{canModify && (
 													<Button
 														onClick={() => onRemove(key)}

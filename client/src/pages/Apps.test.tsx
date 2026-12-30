@@ -229,7 +229,10 @@ describe("Apps", () => {
 			</MemoryRouter>
 		);
 
-		const formatted = new Date("2024-01-15T10:30:00Z").toLocaleString();
+		const formatted = new Date("2024-01-15T10:30:00Z").toLocaleString(undefined, {
+			dateStyle: "medium",
+			timeStyle: "short",
+		});
 		await waitFor(() => {
 			expect(screen.getByText(formatted)).toBeInTheDocument();
 		});

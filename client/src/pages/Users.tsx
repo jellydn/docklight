@@ -7,6 +7,7 @@ import { queryKeys } from "../lib/query-keys.js";
 import { UserSchema, type User, type UserRole } from "../lib/schemas.js";
 import { PermissionsEditor } from "@/components/PermissionsEditor.js";
 import { useAuth } from "@/contexts/auth-context.js";
+import { formatDateTime } from "@/lib/utils.js";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -153,7 +154,7 @@ export function Users() {
 
 	return (
 		<div>
-			<h1 className="text-2xl font-bold mb-6">User Management</h1>
+			<h1 className="page-title mb-6">User Management</h1>
 
 			{/* Create user form */}
 			{canAccessSome("users", "create") && (
@@ -234,24 +235,22 @@ export function Users() {
 				{isLoading ? (
 					<p className="p-6 text-muted-foreground">Loading…</p>
 				) : (
-					<div className="overflow-x-auto">
-						<table className="min-w-full text-sm mt-4">
-							<thead className="bg-muted/50 text-left">
+					<div className="overflow-x-auto px-3 pb-2 sm:px-2">
+						<table className="data-table">
+							<thead>
 								<tr>
-									<th className="px-6 py-3 font-medium text-muted-foreground">Username</th>
-									<th className="px-6 py-3 font-medium text-muted-foreground">Email</th>
-									<th className="px-6 py-3 font-medium text-muted-foreground">Role</th>
-									<th className="px-6 py-3 font-medium text-muted-foreground hidden sm:table-cell">
-										Created
-									</th>
-									<th className="px-6 py-3 font-medium text-muted-foreground">Actions</th>
+									<th>Username</th>
+									<th>Email</th>
+									<th>Role</th>
+									<th className="hidden sm:table-cell">Created</th>
+									<th>Actions</th>
 								</tr>
 							</thead>
-							<tbody className="divide-y divide-border">
+							<tbody>
 								{userList.map((user) => (
 									<tr key={user.id}>
-										<td className="px-6 py-3 font-medium">{user.username}</td>
-										<td className="px-6 py-3 whitespace-nowrap">
+										<td className="font-medium">{user.username}</td>
+										<td className="whitespace-nowrap">
 											{editId === user.id ? (
 												<Input
 													type="email"
@@ -265,7 +264,7 @@ export function Users() {
 												(user.email ?? <span className="text-muted-foreground/60">—</span>)
 											)}
 										</td>
-										<td className="px-6 py-3 whitespace-nowrap">
+										<td className="whitespace-nowrap">
 											{editId === user.id && role === "admin" ? (
 												<NativeSelect
 													value={editRole}
@@ -282,10 +281,10 @@ export function Users() {
 												getRoleBadge(user.role)
 											)}
 										</td>
-										<td className="px-6 py-3 text-muted-foreground whitespace-nowrap hidden sm:table-cell">
-											{new Date(user.createdAt).toLocaleDateString()}
+										<td className="text-muted-foreground whitespace-nowrap hidden sm:table-cell">
+											{formatDateTime(user.createdAt)}
 										</td>
-										<td className="px-6 py-3 whitespace-nowrap">
+										<td className="whitespace-nowrap">
 											{editId === user.id ? (
 												<div className="flex items-center gap-2 flex-wrap">
 													<Input
@@ -361,7 +360,7 @@ export function Users() {
 								))}
 								{userList.length === 0 && (
 									<tr>
-										<td colSpan={5} className="px-6 py-4 text-center text-muted-foreground/60">
+										<td colSpan={5} className="text-center text-muted-foreground/60">
 											No users yet
 										</td>
 									</tr>

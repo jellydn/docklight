@@ -24,16 +24,12 @@ export function Plugins() {
 	}
 
 	if (error) {
-		return (
-			<div className={alertBannerClass("error")}>
-				{error.message}
-			</div>
-		);
+		return <div className={alertBannerClass("error")}>{error.message}</div>;
 	}
 
 	return (
 		<div>
-			<h1 className="text-2xl font-bold mb-6">Plugins</h1>
+			<h1 className="page-title mb-6">Plugins</h1>
 
 			<div className="bg-card rounded-lg border border-border p-6">
 				<h2 className="text-lg font-semibold mb-4">Installed Plugins</h2>

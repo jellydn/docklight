@@ -82,7 +82,7 @@ export function Security(): JSX.Element {
 
 	return (
 		<div className="max-w-2xl">
-			<h1 className="text-2xl font-bold mb-2">Security</h1>
+			<h1 className="page-title mb-2">Security</h1>
 			<p className="text-muted-foreground mb-6">
 				Protect your account with an authenticator app and recovery codes.
 			</p>
