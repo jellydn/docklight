@@ -7,6 +7,9 @@ import { queryKeys } from "../lib/query-keys.js";
 import { UserSchema, type User, type UserRole } from "../lib/schemas.js";
 import { PermissionsEditor } from "@/components/PermissionsEditor.js";
 import { useAuth } from "@/contexts/auth-context.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 
 const UsersArraySchema = z.array(UserSchema);
 
@@ -14,9 +17,9 @@ const ROLES: UserRole[] = ["admin", "operator", "viewer"];
 
 const getRoleBadge = (role: UserRole) => {
 	const colors: Record<UserRole, string> = {
-		admin: "bg-purple-100 text-purple-800",
-		operator: "bg-blue-100 text-blue-800",
-		viewer: "bg-muted text-foreground",
+		admin: "bg-tertiary/10 text-tertiary",
+		operator: "bg-muted text-muted-foreground",
+		viewer: "bg-muted text-muted-foreground",
 	};
 	return (
 		<span className={`px-2 py-1 rounded-full text-xs font-medium capitalize ${colors[role]}`}>
@@ -162,12 +165,11 @@ export function Users() {
 								<label htmlFor="new-username" className="block text-sm font-medium mb-1">
 									Username
 								</label>
-								<input
+								<Input
 									id="new-username"
 									type="text"
 									value={newUsername}
 									onChange={(e) => setNewUsername(e.target.value)}
-									className="w-full px-3 py-2 border border-border rounded-md text-sm"
 									required
 									autoComplete="off"
 								/>
@@ -176,12 +178,11 @@ export function Users() {
 								<label htmlFor="new-email" className="block text-sm font-medium mb-1">
 									Email
 								</label>
-								<input
+								<Input
 									id="new-email"
 									type="email"
 									value={newEmail}
 									onChange={(e) => setNewEmail(e.target.value)}
-									className="w-full px-3 py-2 border border-border rounded-md text-sm"
 									autoComplete="email"
 									placeholder="you@example.com"
 								/>
@@ -190,12 +191,11 @@ export function Users() {
 								<label htmlFor="new-password" className="block text-sm font-medium mb-1">
 									Password
 								</label>
-								<input
+								<Input
 									id="new-password"
 									type="password"
 									value={newPassword}
 									onChange={(e) => setNewPassword(e.target.value)}
-									className="w-full px-3 py-2 border border-border rounded-md text-sm"
 									required
 									autoComplete="new-password"
 								/>
@@ -204,29 +204,24 @@ export function Users() {
 								<label htmlFor="new-role" className="block text-sm font-medium mb-1">
 									Role
 								</label>
-								<select
+								<NativeSelect
 									id="new-role"
 									value={newRole}
 									onChange={(e) => setNewRole(e.target.value as UserRole)}
-									className="w-full px-3 py-2 border border-border rounded-md text-sm"
 								>
 									{ROLES.filter((r) => role === "admin" || r !== "admin").map((r) => (
 										<option key={r} value={r}>
 											{r}
 										</option>
 									))}
-								</select>
+								</NativeSelect>
 							</div>
 						</div>
-						{createError && <p className="text-red-600 text-sm">{createError}</p>}
+						{createError && <p className="text-destructive text-sm">{createError}</p>}
 						<div>
-							<button
-								type="submit"
-								disabled={!canAccess("users", "create", newUsername)}
-								className="px-4 py-2 bg-tertiary text-tertiary-foreground rounded-md hover:bg-tertiary/90 text-sm"
-							>
+							<Button type="submit" disabled={!canAccess("users", "create", newUsername)}>
 								Add User
-							</button>
+							</Button>
 						</div>
 					</form>
 				</div>
@@ -235,7 +230,7 @@ export function Users() {
 			{/* Users list */}
 			<div className="bg-card rounded-lg border border-border overflow-hidden">
 				<h2 className="text-lg font-semibold p-6 pb-0">Users</h2>
-				{errorMessage && <p className="text-red-600 text-sm px-6 py-2">{errorMessage}</p>}
+				{errorMessage && <p className="text-destructive text-sm px-6 py-2">{errorMessage}</p>}
 				{isLoading ? (
 					<p className="p-6 text-muted-foreground">Loading…</p>
 				) : (
@@ -258,11 +253,11 @@ export function Users() {
 										<td className="px-6 py-3 font-medium">{user.username}</td>
 										<td className="px-6 py-3 whitespace-nowrap">
 											{editId === user.id ? (
-												<input
+												<Input
 													type="email"
 													value={editEmail}
 													onChange={(e) => setEditEmail(e.target.value)}
-													className="border border-border rounded-md px-2 py-1 text-xs w-56 max-w-full"
+													className="w-56 max-w-full"
 													placeholder="you@example.com"
 													autoComplete="email"
 												/>
@@ -272,17 +267,17 @@ export function Users() {
 										</td>
 										<td className="px-6 py-3 whitespace-nowrap">
 											{editId === user.id && role === "admin" ? (
-												<select
+												<NativeSelect
 													value={editRole}
 													onChange={(e) => setEditRole(e.target.value as UserRole)}
-													className="border border-border rounded-md px-2 py-1"
+													className="w-auto"
 												>
 													{ROLES.map((r) => (
 														<option key={r} value={r}>
 															{r}
 														</option>
 													))}
-												</select>
+												</NativeSelect>
 											) : (
 												getRoleBadge(user.role)
 											)}
@@ -293,64 +288,72 @@ export function Users() {
 										<td className="px-6 py-3 whitespace-nowrap">
 											{editId === user.id ? (
 												<div className="flex items-center gap-2 flex-wrap">
-													<input
+													<Input
 														type="password"
 														placeholder="New password (optional)"
 														aria-label={`New password for ${user.username}`}
 														value={editPassword}
 														onChange={(e) => setEditPassword(e.target.value)}
-														className="border border-border rounded-md px-2 py-1 text-xs w-40"
+														className="w-40"
 														autoComplete="new-password"
 													/>
-													{editError && <span className="text-red-600 text-xs">{editError}</span>}
-													<button
+													{editError && (
+														<span className="text-destructive text-xs">{editError}</span>
+													)}
+													<Button
 														type="button"
 														onClick={() => handleEditSave(user.id)}
-														className="px-3 py-1 bg-tertiary text-tertiary-foreground rounded-md text-xs hover:bg-tertiary/90"
+														variant="ghost"
+														size="sm"
 													>
 														Save
-													</button>
-													<button
+													</Button>
+													<Button
 														type="button"
 														onClick={() => setEditId(null)}
-														className="px-3 py-1 bg-muted rounded-md text-xs hover:bg-accent"
+														variant="ghost"
+														size="sm"
 													>
 														Cancel
-													</button>
+													</Button>
 												</div>
 											) : (
 												<div className="flex items-center gap-2">
-													<button
+													<Button
 														type="button"
 														onClick={() => startEdit(user)}
 														disabled={
 															!canAccess("users", "update", user.username) ||
 															(role !== "admin" && user.role === "admin")
 														}
-														className="px-3 py-1 bg-muted rounded-md text-xs hover:bg-accent"
+														variant="ghost"
+														size="sm"
 													>
 														Edit
-													</button>
+													</Button>
 													{role === "admin" && user.role !== "admin" && (
-														<button
+														<Button
 															type="button"
 															onClick={() => setPermissionsUser(user)}
-															className="px-3 py-1 bg-muted rounded-md text-xs hover:bg-accent"
+															variant="ghost"
+															size="sm"
 														>
 															Permissions
-														</button>
+														</Button>
 													)}
-													<button
+													<Button
 														type="button"
 														onClick={() => handleDelete(user.id, user.username)}
 														disabled={
 															!canAccess("users", "delete", user.username) ||
 															(role !== "admin" && user.role === "admin")
 														}
-														className="px-3 py-1 bg-destructive/10 text-destructive rounded text-xs hover:bg-destructive/20"
+														variant="ghost"
+														size="sm"
+														className="text-destructive hover:text-destructive"
 													>
 														Delete
-													</button>
+													</Button>
 												</div>
 											)}
 										</td>

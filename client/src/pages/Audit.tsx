@@ -11,6 +11,7 @@ import {
 	UserAuditLogResultSchema,
 } from "../lib/schemas.js";
 import { alertBannerClass, badgeClass, statusBadgeClass } from "@/lib/status-styles.js";
+import { Button } from "@/components/ui/button";
 
 type ExitCodeFilter = "all" | "success" | "error";
 type AuditTab = "commands" | "users";
@@ -59,9 +60,7 @@ function AuditLoadingState() {
 }
 
 function AuditErrorState({ error }: { error: string }) {
-	return (
-		<div className={alertBannerClass("error")}>{error}</div>
-	);
+	return <div className={alertBannerClass("error")}>{error}</div>;
 }
 
 export function Audit() {
@@ -139,7 +138,9 @@ export function Audit() {
 
 	const getExitCodeBadge = (exitCode: number) => {
 		const label = exitCode === 0 ? "Success" : `Error (${exitCode})`;
-		return <span className={statusBadgeClass(exitCode === 0 ? "running" : "stopped")}>{label}</span>;
+		return (
+			<span className={statusBadgeClass(exitCode === 0 ? "running" : "stopped")}>{label}</span>
+		);
 	};
 
 	const getActionBadge = (action: string) => {
@@ -241,20 +242,12 @@ export function Audit() {
 
 					{isAdmin && (
 						<div className="flex gap-2 mb-4">
-							<button
-								onClick={() => handleExport("commands", "json")}
-								className="px-4 py-2 bg-tertiary text-tertiary-foreground rounded-md hover:bg-tertiary/90 text-sm"
-								type="button"
-							>
+							<Button onClick={() => handleExport("commands", "json")} type="button">
 								Export JSON
-							</button>
-							<button
-								onClick={() => handleExport("commands", "csv")}
-								className="px-4 py-2 bg-tertiary text-tertiary-foreground rounded-md hover:bg-tertiary/90 text-sm"
-								type="button"
-							>
+							</Button>
+							<Button onClick={() => handleExport("commands", "csv")} type="button">
 								Export CSV
-							</button>
+							</Button>
 						</div>
 					)}
 
@@ -319,7 +312,7 @@ export function Audit() {
 																		Stdout
 																	</h4>
 																	{log.stdout ? (
-																		<pre className="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto max-h-40 overflow-y-auto">
+																		<pre className="bg-muted text-foreground p-3 rounded text-xs overflow-x-auto max-h-40 overflow-y-auto">
 																			{log.stdout}
 																		</pre>
 																	) : (
@@ -331,7 +324,7 @@ export function Audit() {
 																		Stderr
 																	</h4>
 																	{log.stderr ? (
-																		<pre className="bg-gray-900 text-red-400 p-3 rounded text-xs overflow-x-auto max-h-40 overflow-y-auto">
+																		<pre className="bg-muted text-destructive p-3 rounded text-xs overflow-x-auto max-h-40 overflow-y-auto">
 																			{log.stderr}
 																		</pre>
 																	) : (
@@ -386,20 +379,12 @@ export function Audit() {
 
 					{isAdmin && (
 						<div className="flex gap-2 mb-4">
-							<button
-								onClick={() => handleExport("users", "json")}
-								className="px-4 py-2 bg-tertiary text-tertiary-foreground rounded-md hover:bg-tertiary/90 text-sm"
-								type="button"
-							>
+							<Button onClick={() => handleExport("users", "json")} type="button">
 								Export JSON
-							</button>
-							<button
-								onClick={() => handleExport("users", "csv")}
-								className="px-4 py-2 bg-tertiary text-tertiary-foreground rounded-md hover:bg-tertiary/90 text-sm"
-								type="button"
-							>
+							</Button>
+							<Button onClick={() => handleExport("users", "csv")} type="button">
 								Export CSV
-							</button>
+							</Button>
 						</div>
 					)}
 
@@ -476,7 +461,7 @@ export function Audit() {
 																		Details
 																	</h4>
 																	{log.details ? (
-																		<pre className="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto max-h-40 overflow-y-auto">
+																		<pre className="bg-muted text-foreground p-3 rounded text-xs overflow-x-auto max-h-40 overflow-y-auto">
 																			{log.details}
 																		</pre>
 																	) : (

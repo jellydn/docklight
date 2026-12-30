@@ -1,4 +1,6 @@
 import type { SSLStatus } from "../../lib/schemas.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppSSLProps {
@@ -35,9 +37,7 @@ export function AppSSL({
 					<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
 				</div>
 			) : error ? (
-				<div className={alertBannerClass("error")}>
-					{error}
-				</div>
+				<div className={alertBannerClass("error")}>{error}</div>
 			) : (
 				<div className="space-y-4">
 					<div className="flex items-center justify-between p-4 bg-muted/50 rounded">
@@ -71,14 +71,9 @@ export function AppSSL({
 					{canModify && (
 						<div className="pt-4 border-t">
 							{sslStatus?.active ? (
-								<button
-									onClick={onRenew}
-									disabled={submitting}
-									className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
-									type="button"
-								>
+								<Button onClick={onRenew} disabled={submitting} type="button">
 									Renew Certificate
-								</button>
+								</Button>
 							) : (
 								<div className="space-y-3">
 									<div>
@@ -88,23 +83,18 @@ export function AppSSL({
 										>
 											Let's Encrypt Email
 										</label>
-										<input
+										<Input
 											id="ssl-email"
 											type="email"
 											value={email}
 											onChange={(event) => onEmailChange(event.target.value)}
 											placeholder="you@example.com"
-											className="w-full max-w-md px-3 py-2 border border-border rounded focus:outline-none focus:ring-2 focus:ring-ring"
+											className="max-w-md"
 										/>
 									</div>
-									<button
-										onClick={onEnable}
-										disabled={submitting}
-										className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
-										type="button"
-									>
+									<Button onClick={onEnable} disabled={submitting} type="button">
 										Enable Let's Encrypt
-									</button>
+									</Button>
 								</div>
 							)}
 						</div>

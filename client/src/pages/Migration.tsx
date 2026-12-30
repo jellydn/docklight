@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { z } from "zod";
 import { Button } from "@/components/ui/button.js";
 import { Input } from "@/components/ui/input.js";
+import { NativeSelect } from "@/components/ui/native-select.js";
 import { apiFetch } from "@/lib/api.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
@@ -238,9 +239,8 @@ export function Migration(): JSX.Element {
 						<label htmlFor="migration-app" className="text-sm font-medium">
 							Source app
 						</label>
-						<select
+						<NativeSelect
 							id="migration-app"
-							className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
 							value={app}
 							disabled={busy || !apps.length}
 							onChange={(event) => {
@@ -254,7 +254,7 @@ export function Migration(): JSX.Element {
 									{name}
 								</option>
 							))}
-						</select>
+						</NativeSelect>
 					</div>
 					<Button
 						type="button"

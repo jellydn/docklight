@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { apiFetch } from "../lib/api.js";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { queryKeys } from "../lib/query-keys.js";
 import { AuthMeSchema } from "../lib/schemas.js";
 import { useToast } from "../components/ToastProvider";
@@ -115,12 +116,11 @@ export function Login(): JSX.Element {
 								<label htmlFor="username" className="block text-sm font-medium mb-2">
 									Username
 								</label>
-								<input
+								<Input
 									id="username"
 									type="text"
 									value={username}
 									onChange={(e) => setUsername(e.target.value)}
-									className="w-full px-3 py-2 border border-border rounded-md"
 									required
 									autoComplete="username"
 								/>
@@ -129,12 +129,11 @@ export function Login(): JSX.Element {
 								<label htmlFor="password" className="block text-sm font-medium mb-2">
 									Password
 								</label>
-								<input
+								<Input
 									id="password"
 									type="password"
 									value={password}
 									onChange={(e) => setPassword(e.target.value)}
-									className="w-full px-3 py-2 border border-border rounded-md"
 									required
 									autoComplete="current-password"
 								/>
@@ -144,11 +143,10 @@ export function Login(): JSX.Element {
 									<label htmlFor="two-factor-code" className="block text-sm font-medium mb-2">
 										Authenticator or recovery code
 									</label>
-									<input
+									<Input
 										id="two-factor-code"
 										value={twoFactorCode}
 										onChange={(event) => setTwoFactorCode(event.target.value)}
-										className="w-full px-3 py-2 border border-border rounded-md"
 										required
 										autoComplete="one-time-code"
 									/>
@@ -193,12 +191,11 @@ export function Login(): JSX.Element {
 								<label htmlFor="reset-email" className="block text-sm font-medium mb-2">
 									Email
 								</label>
-								<input
+								<Input
 									id="reset-email"
 									type="email"
 									value={resetEmail}
 									onChange={(e) => setResetEmail(e.target.value)}
-									className="w-full px-3 py-2 border border-border rounded-md"
 									required
 									autoComplete="email"
 								/>

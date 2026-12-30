@@ -1,4 +1,5 @@
 import type { AppDetailHeaderProps } from "./types.js";
+import { Button } from "@/components/ui/button";
 import { statusBadgeClass } from "@/lib/status-styles.js";
 
 export function AppDetailHeader({
@@ -21,37 +22,29 @@ export function AppDetailHeader({
 			{canModify && (
 				<div className="flex flex-wrap gap-2 w-full sm:w-auto">
 					{status === "running" && (
-						<button
+						<Button
 							onClick={onStop}
-							className="bg-warning text-warning-foreground px-4 py-2 rounded hover:bg-warning/90"
+							className="bg-warning text-warning-foreground hover:bg-warning/90"
 							type="button"
 						>
 							Stop
-						</button>
+						</Button>
 					)}
 					{status === "stopped" && (
-						<button
+						<Button
 							onClick={onStart}
-							className="bg-success text-success-foreground px-4 py-2 rounded hover:bg-success/90"
+							className="bg-success text-success-foreground hover:bg-success/90"
 							type="button"
 						>
 							Start
-						</button>
+						</Button>
 					)}
-					<button
-						onClick={onRestart}
-						className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90"
-						type="button"
-					>
+					<Button onClick={onRestart} type="button">
 						Restart
-					</button>
-					<button
-						onClick={onRebuild}
-						className="bg-secondary text-secondary-foreground px-4 py-2 rounded hover:bg-secondary/80"
-						type="button"
-					>
+					</Button>
+					<Button onClick={onRebuild} variant="secondary" type="button">
 						Rebuild
-					</button>
+					</Button>
 				</div>
 			)}
 		</div>

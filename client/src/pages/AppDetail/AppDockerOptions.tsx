@@ -1,5 +1,8 @@
 import { Trash2 } from "lucide-react";
 import type { DockerOptions } from "../../lib/schemas.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppDockerOptionsProps {
@@ -52,14 +55,16 @@ export function AppDockerOptions({
 								<div className="flex justify-between items-center mb-3">
 									<h3 className="text-sm font-medium text-foreground capitalize">{phase} Phase</h3>
 									{canModify && options.length > 0 && (
-										<button
+										<Button
 											onClick={() => onClearPhase(phase)}
 											disabled={clearSubmitting(phase)}
-											className="text-red-600 hover:text-red-800 text-sm disabled:opacity-50"
+											variant="ghost"
+											size="sm"
+											className="text-destructive hover:text-destructive"
 											type="button"
 										>
 											Clear Phase
-										</button>
+										</Button>
 									)}
 								</div>
 
@@ -72,15 +77,17 @@ export function AppDockerOptions({
 											>
 												<code className="font-mono text-sm text-foreground">{option}</code>
 												{canModify && (
-													<button
+													<Button
 														onClick={() => onRemove(phase, option)}
-														className="text-red-600 hover:text-red-800 ml-4"
+														variant="ghost"
+														size="icon"
+														className="ml-4 text-destructive hover:text-destructive"
 														title="Remove"
 														aria-label="Remove"
 														type="button"
 													>
 														<Trash2 className="h-4 w-4" aria-hidden="true" />
-													</button>
+													</Button>
 												)}
 											</li>
 										))}
@@ -98,31 +105,26 @@ export function AppDockerOptions({
 						<div className="pt-4 border-t">
 							<h3 className="text-sm font-medium text-foreground mb-3">Add Docker Option</h3>
 							<div className="flex flex-col sm:flex-row gap-2 mb-2">
-								<select
+								<NativeSelect
 									value={newPhase}
 									onChange={(e) => onPhaseChange(e.target.value as "build" | "deploy" | "run")}
-									className="border rounded px-3 py-2"
+									className="w-auto"
 								>
 									<option value="build">Build</option>
 									<option value="deploy">Deploy</option>
 									<option value="run">Run</option>
-								</select>
-								<input
+								</NativeSelect>
+								<Input
 									type="text"
 									placeholder="e.g., --memory=512m --cpus=0.5"
 									value={newOption}
 									onChange={(e) => onOptionChange(e.target.value)}
-									className="flex-1 border rounded px-3 py-2 font-mono text-sm"
+									className="flex-1 font-mono text-sm"
 									aria-label="Docker option"
 								/>
-								<button
-									onClick={onAdd}
-									disabled={!newOption || addSubmitting}
-									className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
-									type="button"
-								>
+								<Button onClick={onAdd} disabled={!newOption || addSubmitting} type="button">
 									Add
-								</button>
+								</Button>
 							</div>
 							<p className="text-xs text-muted-foreground">
 								Enter Docker flags (e.g., --memory=512m, --cpus=0.5, --env VAR=value)

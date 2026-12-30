@@ -7,6 +7,9 @@ import { useAuth } from "@/contexts/auth-context.js";
 import { queryKeys } from "../lib/query-keys.js";
 import { AppSchema, type Database, DatabaseSchema } from "../lib/schemas.js";
 import { ConfirmDialog } from "@/components/ConfirmDialog.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
 	SUPPORTED_PLUGINS,
 	DATABASE_PLUGINS,
@@ -257,10 +260,10 @@ export function Databases() {
 				<div className="bg-card rounded-lg border border-border p-6 mb-6">
 					<h2 className="text-lg font-semibold mb-4">Create New Database</h2>
 					<div className="flex flex-col sm:flex-row gap-2">
-						<select
+						<NativeSelect
 							value={newDbPlugin}
 							onChange={(e) => setNewDbPlugin(e.target.value)}
-							className="border border-border rounded-md px-3 py-2"
+							className="sm:w-auto"
 							aria-label="Database plugin"
 						>
 							<option value="">Select plugin</option>
@@ -269,16 +272,16 @@ export function Databases() {
 									{plugin}
 								</option>
 							))}
-						</select>
-						<input
+						</NativeSelect>
+						<Input
 							type="text"
 							placeholder="Database name"
 							value={newDbName}
 							onChange={(e) => setNewDbName(e.target.value)}
-							className="flex-1 border border-border rounded-md px-3 py-2"
+							className="flex-1"
 							aria-label="Database name"
 						/>{" "}
-						<button
+						<Button
 							type="button"
 							onClick={handleCreateDatabase}
 							disabled={
@@ -287,10 +290,9 @@ export function Databases() {
 								createDbSubmitting ||
 								!canAccess("databases", "create", newDbName)
 							}
-							className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded-md hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							Create
-						</button>
+						</Button>
 					</div>
 					{newDbPlugin && (
 						<p className="mt-2 text-xs text-muted-foreground">
@@ -333,14 +335,16 @@ export function Databases() {
 													<li key={app} className="flex items-center justify-between py-1">
 														<span>{app}</span>
 														{canAccess("databases", "update", db.name) && canModifyApp(app) && (
-															<button
+															<Button
 																type="button"
 																onClick={() => handleUnlinkDatabase(db.name, app)}
-																className="ml-4 text-red-600 hover:text-red-800 text-sm"
+																variant="ghost"
+																size="sm"
+																className="ml-4 text-destructive hover:text-destructive"
 																title="Unlink"
 															>
 																Unlink
-															</button>
+															</Button>
 														)}
 													</li>
 												))}
@@ -368,14 +372,14 @@ export function Databases() {
 													<span className="text-sm font-medium text-foreground self-center">
 														Link App:
 													</span>
-													<select
+													<NativeSelect
 														value={linkDbName === db.name ? linkAppName : ""}
 														onChange={(e) => {
 															if (linkDbName !== db.name) setLinkAlias("");
 															setLinkDbName(db.name);
 															setLinkAppName(e.target.value);
 														}}
-														className="flex-1 border border-border rounded-md px-3 py-2 text-sm"
+														className="flex-1"
 														aria-label="Link app selector"
 													>
 														<option value="">Select app</option>
@@ -390,8 +394,8 @@ export function Databases() {
 																	{app.name}
 																</option>
 															))}
-													</select>
-													<input
+													</NativeSelect>
+													<Input
 														type="text"
 														placeholder="Env alias (optional)"
 														value={linkDbName === db.name ? linkAlias : ""}
@@ -401,19 +405,18 @@ export function Databases() {
 															setLinkAlias(e.target.value);
 														}}
 														aria-label="Environment alias"
-														className="border border-border rounded-md px-3 py-2 text-sm w-full sm:w-40"
+														className="w-full sm:w-40"
 														title="Custom environment variable name (e.g. BLUE_DATABASE). Appends _URL automatically."
 													/>
-													<button
+													<Button
 														type="button"
 														onClick={handleLinkDatabase}
 														disabled={
 															linkAppName === "" || linkDbName !== db.name || linkSubmitting
 														}
-														className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded-md hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
 													>
 														Link
-													</button>
+													</Button>
 												</div>
 											</div>
 										)}
@@ -421,13 +424,13 @@ export function Databases() {
 									{/* Destroy Database Button */}
 									{canAccess("databases", "delete", db.name) && (
 										<div className="mt-4 pt-4 border-t border-border">
-											<button
+											<Button
 												type="button"
 												onClick={() => handleDestroyDatabase(db.name)}
-												className="bg-destructive text-destructive-foreground px-4 py-2 rounded-md hover:bg-destructive/90 text-sm"
+												variant="destructive"
 											>
 												Destroy Database
-											</button>
+											</Button>
 										</div>
 									)}
 								</div>
@@ -469,16 +472,16 @@ export function Databases() {
 							<strong>{pendingDestroyDb}</strong>?
 						</p>
 						<p className="mb-4 text-sm text-muted-foreground">Type the database name to confirm:</p>
-						<input
+						<Input
 							type="text"
 							value={confirmDestroyName}
 							onChange={(e) => setConfirmDestroyName(e.target.value)}
 							placeholder={pendingDestroyDb}
-							className="w-full border border-border rounded-md px-3 py-2 mb-4"
+							className="w-full mb-4"
 							aria-label="Confirm database name"
 						/>
 						<div className="flex justify-end space-x-2">
-							<button
+							<Button
 								type="button"
 								onClick={() => {
 									if (destroySubmitting) return;
@@ -487,18 +490,18 @@ export function Databases() {
 									setConfirmDestroyName("");
 								}}
 								disabled={destroySubmitting}
-								className="px-4 py-2 border border-border rounded-md hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
+								variant="outline"
 							>
 								Cancel
-							</button>
-							<button
+							</Button>
+							<Button
 								type="button"
 								onClick={confirmDestroyDatabase}
 								disabled={confirmDestroyName !== pendingDestroyDb || destroySubmitting}
-								className="px-4 py-2 bg-destructive text-destructive-foreground rounded-md hover:bg-destructive/90 disabled:opacity-50 disabled:cursor-not-allowed"
+								variant="destructive"
 							>
 								{destroySubmitting ? "Destroying..." : "Destroy"}
-							</button>
+							</Button>
 						</div>
 					</div>
 				</div>

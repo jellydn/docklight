@@ -1,5 +1,7 @@
 import type { AppDetail as AppDetailData } from "../../lib/schemas.js";
 import type { CopySuccess } from "./types.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface AppOverviewProps {
 	app: AppDetailData;
@@ -45,14 +47,16 @@ export function AppOverview({
 								<code className="flex-1 bg-card px-3 py-2 rounded border text-xs break-all font-mono">
 									git remote add dokku dokku@{hostname}:{app.name}
 								</code>
-								<button
+								<Button
 									type="button"
+									variant="ghost"
+									size="sm"
 									onClick={onCopyRemote}
-									className="text-tertiary hover:text-tertiary text-xs whitespace-nowrap px-2 py-1 rounded hover:bg-tertiary/10 transition-colors"
+									className="text-tertiary hover:text-tertiary hover:bg-tertiary/10"
 									title="Copy to clipboard"
 								>
 									{copySuccess.remote ? "Copied!" : "Copy"}
-								</button>
+								</Button>
 							</div>
 						</div>
 						<div>
@@ -61,14 +65,16 @@ export function AppOverview({
 								<code className="flex-1 bg-card px-3 py-2 rounded border text-xs font-mono">
 									git push dokku main
 								</code>
-								<button
+								<Button
 									type="button"
+									variant="ghost"
+									size="sm"
 									onClick={onCopyPush}
-									className="text-tertiary hover:text-tertiary text-xs whitespace-nowrap px-2 py-1 rounded hover:bg-tertiary/10 transition-colors"
+									className="text-tertiary hover:text-tertiary hover:bg-tertiary/10"
 									title="Copy to clipboard"
 								>
 									{copySuccess.push ? "Copied!" : "Copy"}
-								</button>
+								</Button>
 							</div>
 						</div>
 					</div>
@@ -100,13 +106,13 @@ export function AppOverview({
 										{canModify && app.canScale && (
 											<div className="flex items-center space-x-2">
 												<span className="text-muted-foreground">Scale to:</span>
-												<input
+												<Input
 													type="number"
 													min="0"
 													max="100"
 													defaultValue={count}
 													onChange={(e) => onScaleChange(type, parseInt(e.target.value, 10), count)}
-													className="w-20 border rounded px-2 py-1"
+													className="w-20"
 													aria-label={`Scale ${type}`}
 												/>
 											</div>
@@ -116,13 +122,9 @@ export function AppOverview({
 							</div>
 							{canModify && app.canScale && Object.keys(scaleChanges).length > 0 && (
 								<div className="mt-4">
-									<button
-										onClick={onApplyScale}
-										className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90"
-										type="button"
-									>
+									<Button onClick={onApplyScale} type="button">
 										Apply Scaling
-									</button>
+									</Button>
 								</div>
 							)}
 						</div>
@@ -141,13 +143,9 @@ export function AppOverview({
 								Deleting an app is irreversible. All data, logs, and configurations will be
 								permanently removed.
 							</p>
-							<button
-								onClick={onDeleteApp}
-								className="bg-destructive text-destructive-foreground px-4 py-2 rounded hover:bg-destructive/90"
-								type="button"
-							>
+							<Button onClick={onDeleteApp} variant="destructive" type="button">
 								Delete App
-							</button>
+							</Button>
 						</div>
 					</div>
 				)}

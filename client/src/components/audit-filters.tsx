@@ -1,3 +1,7 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
+
 export interface FilterField {
 	name: string;
 	label: string;
@@ -35,13 +39,13 @@ export function AuditFilters<T extends Record<string, string>>({
 							{field.label}
 						</label>
 						{field.type === "select" ? (
-							<select
+							<NativeSelect
 								id={field.name}
 								value={filters[field.name as keyof T] || ""}
 								onChange={(e) =>
 									onFilterChange(field.name as keyof T, e.target.value as T[keyof T])
 								}
-								className="w-full border rounded px-3 py-2"
+								className="w-full"
 								aria-label={field.label}
 							>
 								{field.options?.map((option) => (
@@ -49,9 +53,9 @@ export function AuditFilters<T extends Record<string, string>>({
 										{option.label}
 									</option>
 								))}
-							</select>
+							</NativeSelect>
 						) : (
-							<input
+							<Input
 								id={field.name}
 								type={field.type}
 								placeholder={field.placeholder}
@@ -59,7 +63,7 @@ export function AuditFilters<T extends Record<string, string>>({
 								onChange={(e) =>
 									onFilterChange(field.name as keyof T, e.target.value as T[keyof T])
 								}
-								className="w-full border rounded px-3 py-2"
+								className="w-full"
 								aria-label={field.label}
 							/>
 						)}
@@ -67,13 +71,9 @@ export function AuditFilters<T extends Record<string, string>>({
 				))}
 			</div>
 			<div className="flex items-center gap-2">
-				<button
-					onClick={onReset}
-					className="px-4 py-2 border rounded hover:bg-accent"
-					type="button"
-				>
+				<Button onClick={onReset} variant="outline" type="button">
 					Reset Filters
-				</button>
+				</Button>
 				<span className="text-sm text-muted-foreground">
 					{total} {total === 1 ? singularLabel : pluralLabel} found
 				</span>

@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { apiFetch } from "../lib/api.js";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useToast } from "../components/ToastProvider";
 import { ThemeToggle } from "@/components/ThemeToggle.js";
 
@@ -75,12 +76,11 @@ export function ResetPassword(): JSX.Element {
 							<label htmlFor="password" className="block text-sm font-medium mb-2">
 								New Password
 							</label>
-							<input
+							<Input
 								id="password"
 								type="password"
 								value={password}
 								onChange={(e) => setPassword(e.target.value)}
-								className="w-full px-3 py-2 border border-border rounded-md"
 								required
 								autoComplete="new-password"
 							/>
@@ -89,12 +89,11 @@ export function ResetPassword(): JSX.Element {
 							<label htmlFor="confirm-password" className="block text-sm font-medium mb-2">
 								Confirm New Password
 							</label>
-							<input
+							<Input
 								id="confirm-password"
 								type="password"
 								value={confirmPassword}
 								onChange={(e) => setConfirmPassword(e.target.value)}
-								className="w-full px-3 py-2 border border-border rounded-md"
 								required
 								autoComplete="new-password"
 							/>

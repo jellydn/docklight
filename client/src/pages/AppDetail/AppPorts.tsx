@@ -1,5 +1,8 @@
 import { Trash2 } from "lucide-react";
 import type { PortMapping, ProxyReport } from "../../lib/schemas.js";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppPortsProps {
@@ -91,15 +94,17 @@ export function AppPorts({
 												<td className="px-3 py-2">{port.containerPort}</td>
 												<td className="px-3 py-2 text-right">
 													{canModify && (
-														<button
+														<Button
+															variant="ghost"
+															size="icon"
 															onClick={() => onRemove(port)}
-															className="text-red-600 hover:text-red-800"
+															className="text-destructive hover:text-destructive"
 															title="Remove"
 															aria-label="Remove"
 															type="button"
 														>
 															<Trash2 className="h-4 w-4" aria-hidden="true" />
-														</button>
+														</Button>
 													)}
 												</td>
 											</tr>
@@ -113,53 +118,54 @@ export function AppPorts({
 
 						{canModify && (
 							<div className="flex flex-col sm:flex-row gap-2 mb-4">
-								<select
+								<NativeSelect
 									value={newScheme}
 									onChange={(e) => onSchemeChange(e.target.value)}
-									className="border rounded px-3 py-2"
+									className="w-auto"
 									aria-label="Port scheme"
 								>
 									<option value="http">http</option>
 									<option value="https">https</option>
 									<option value="tcp">tcp</option>
-								</select>
-								<input
+								</NativeSelect>
+								<Input
 									type="number"
 									placeholder="Host Port"
 									value={newHostPort}
 									onChange={(e) => onHostPortChange(e.target.value)}
 									min="1"
 									max="65535"
-									className="w-32 border rounded px-3 py-2"
+									className="w-32"
 									aria-label="Host port"
 								/>
-								<input
+								<Input
 									type="number"
 									placeholder="Container Port"
 									value={newContainerPort}
 									onChange={(e) => onContainerPortChange(e.target.value)}
 									min="1"
 									max="65535"
-									className="w-40 border rounded px-3 py-2"
+									className="w-40"
 									aria-label="Container port"
 								/>
-								<button
+								<Button
 									onClick={onAdd}
 									disabled={!newHostPort || !newContainerPort || submitting}
-									className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
 									type="button"
 								>
 									Add Port
-								</button>
+								</Button>
 
 								{ports.length > 0 && (
-									<button
+									<Button
+										variant="ghost"
+										size="sm"
 										onClick={onClearAll}
-										className="text-red-600 hover:text-red-800 text-sm"
+										className="text-destructive hover:text-destructive"
 										type="button"
 									>
 										Clear All Ports
-									</button>
+									</Button>
 								)}
 							</div>
 						)}
@@ -187,23 +193,18 @@ export function AppPorts({
 								{canModify && (
 									<div className="flex gap-2">
 										{proxyReport?.enabled ? (
-											<button
+											<Button
 												onClick={onDisableProxy}
 												disabled={proxySubmitting}
-												className="bg-destructive text-destructive-foreground px-4 py-2 rounded hover:bg-destructive/90 disabled:opacity-50 disabled:cursor-not-allowed"
+												variant="destructive"
 												type="button"
 											>
 												Disable
-											</button>
+											</Button>
 										) : (
-											<button
-												onClick={onEnableProxy}
-												disabled={proxySubmitting}
-												className="bg-tertiary text-tertiary-foreground px-4 py-2 rounded hover:bg-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed"
-												type="button"
-											>
+											<Button onClick={onEnableProxy} disabled={proxySubmitting} type="button">
 												Enable
-											</button>
+											</Button>
 										)}
 									</div>
 								)}
