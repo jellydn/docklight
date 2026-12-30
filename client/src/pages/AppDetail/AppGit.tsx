@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,9 +64,7 @@ export function AppGit({
 			<div className="bg-card rounded-lg border border-border p-6">
 				<h2 className="text-lg font-semibold mb-2">Git</h2>
 				{loading ? (
-					<div className="flex justify-center py-8">
-						<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
-					</div>
+					<LoadingSkeleton rows={3} />
 				) : error ? (
 					<div className={alertBannerClass("error")}>
 						<p>{error}</p>

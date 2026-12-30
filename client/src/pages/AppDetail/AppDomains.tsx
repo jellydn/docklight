@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,9 +34,7 @@ export function AppDomains({
 			</div>
 
 			{loading ? (
-				<div className="flex justify-center py-8">
-					<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
-				</div>
+				<LoadingSkeleton rows={3} />
 			) : error ? (
 				<div className={alertBannerClass("error")}>{error}</div>
 			) : (

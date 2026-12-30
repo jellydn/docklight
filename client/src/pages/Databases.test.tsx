@@ -104,7 +104,7 @@ describe("Databases", () => {
 			</MemoryRouter>
 		);
 
-		const spinner = document.querySelector(".animate-spin");
+		const spinner = screen.getByRole("status", { name: "Loading" });
 		expect(spinner).toBeInTheDocument();
 	});
 
@@ -353,7 +353,7 @@ describe("Databases", () => {
 		await user.click(destroyButtons[0]);
 
 		await waitFor(() => {
-			expect(screen.getByText("Confirm Destroy")).toBeInTheDocument();
+			expect(screen.getByRole("heading", { name: "Destroy Database" })).toBeInTheDocument();
 		});
 	});
 
@@ -500,9 +500,7 @@ describe("Databases", () => {
 				expect(screen.getByText("redis-cache")).toBeInTheDocument();
 			});
 
-			const redisSection = screen
-				.getByText("redis-cache")
-				.closest("section");
+			const redisSection = screen.getByText("redis-cache").closest("section");
 			expect(redisSection).toBeInTheDocument();
 			if (!redisSection) return;
 			const redisSectionEl = redisSection as HTMLElement;
@@ -604,7 +602,7 @@ describe("Databases", () => {
 			await user.click(destroyButtons[0]);
 
 			await waitFor(() => {
-				expect(screen.getByText("Confirm Destroy")).toBeInTheDocument();
+				expect(screen.getByRole("heading", { name: "Destroy Database" })).toBeInTheDocument();
 			});
 
 			const confirmInput = screen.getByPlaceholderText(/postgres-test-db/);

@@ -147,7 +147,7 @@ test.describe("Config management", () => {
     await dbUrlRow.getByTitle("Remove").click();
 
     await expect(
-      page.getByRole("heading", { name: "Environment Variables" }),
+      page.getByRole("dialog").getByRole("button", { name: "Remove" }),
     ).toBeVisible();
   });
 });

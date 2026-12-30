@@ -77,7 +77,7 @@ describe("AppDetail", () => {
 			</MemoryRouter>
 		);
 
-		const spinner = document.querySelector(".animate-spin");
+		const spinner = screen.getByRole("status", { name: "Loading" });
 		expect(spinner).toBeInTheDocument();
 	});
 
@@ -272,7 +272,7 @@ describe("AppDetail", () => {
 
 		await waitFor(() => {
 			const dialog = screen.getByRole("dialog", { name: "Delete App" });
-			expect(dialog).toHaveAttribute("open");
+			expect(dialog).toHaveAttribute("data-state", "open");
 		});
 	});
 

@@ -1,4 +1,6 @@
-import { Fragment, useEffect, useState } from "react";
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
+import { Fragment, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { AuditFilters } from "../components/audit-filters.js";
 import { AuditPagination } from "../components/audit-pagination.js";
@@ -53,11 +55,7 @@ const defaultUserFilters: UserFilters = {
 };
 
 function AuditLoadingState() {
-	return (
-		<div className="flex justify-center items-center py-12">
-			<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-tertiary" />
-		</div>
-	);
+	return <LoadingSkeleton rows={5} />;
 }
 
 function AuditErrorState({ error }: { error: string }) {
@@ -65,7 +63,15 @@ function AuditErrorState({ error }: { error: string }) {
 }
 
 export function Audit() {
-	const [activeTab, setActiveTab] = useState<AuditTab>("commands");
+	const [searchParams, setSearchParams] = useSearchParams();
+	const activeTab: AuditTab = searchParams.get("tab") === "users" ? "users" : "commands";
+	const setActiveTab = (tab: AuditTab) =>
+		setSearchParams((prev) => {
+			const params = new URLSearchParams(prev);
+			if (tab === "commands") params.delete("tab");
+			else params.set("tab", tab);
+			return params;
+		});
 	const { role } = useAuth();
 	const isAdmin = role === "admin";
 
@@ -84,6 +90,8 @@ export function Audit() {
 		fetchUrl: "/audit/logs",
 		schema: AuditLogResultSchema,
 		fetchDeps: [],
+		defaultFilters: defaultCommandFilters,
+		paramPrefix: "commands",
 	});
 
 	// User audit log state
@@ -101,16 +109,9 @@ export function Audit() {
 		fetchUrl: "/audit/user-logs",
 		schema: UserAuditLogResultSchema,
 		fetchDeps: [],
+		defaultFilters: defaultUserFilters,
+		paramPrefix: "users",
 	});
-
-	useEffect(() => {
-		if (Object.keys(commandFilters).length === 0) {
-			resetCommandFilters(defaultCommandFilters);
-		}
-		if (Object.keys(userFilters).length === 0) {
-			resetUserFilters(defaultUserFilters);
-		}
-	}, [commandFilters, userFilters, resetCommandFilters, resetUserFilters]);
 
 	// Expanded rows for details
 	const [expandedCommandRows, setExpandedCommandRows] = useState<Set<number>>(new Set());
@@ -227,7 +228,7 @@ export function Audit() {
 						]}
 						filters={commandFilters}
 						onFilterChange={setCommandFilter}
-						onReset={() => resetCommandFilters(defaultCommandFilters)}
+						onReset={resetCommandFilters}
 						total={commandTotal}
 						singularLabel="command"
 						pluralLabel="commands"
@@ -366,7 +367,7 @@ export function Audit() {
 						]}
 						filters={userFilters}
 						onFilterChange={setUserFilter}
-						onReset={() => resetUserFilters(defaultUserFilters)}
+						onReset={resetUserFilters}
 						total={userTotal}
 						singularLabel="log"
 						pluralLabel="logs"

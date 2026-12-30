@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { useState } from "react";
 import { z } from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -82,11 +83,7 @@ export function Dashboard() {
 				</Button>
 			</div>
 
-			{isLoading && (
-				<div className="flex justify-center items-center py-12">
-					<div className="animate-spin rounded-full h-8 w-8 border-2 border-tertiary border-t-transparent" />
-				</div>
-			)}
+			{isLoading && <LoadingSkeleton rows={5} />}
 
 			{!isLoading && (
 				<>

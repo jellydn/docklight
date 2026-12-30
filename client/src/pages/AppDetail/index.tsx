@@ -1,5 +1,6 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../components/ToastProvider";
@@ -43,7 +44,7 @@ import { AppGit } from "./AppGit.js";
 import { AppChecks } from "./AppChecks.js";
 import { ConfirmDialog } from "../../components/ConfirmDialog.js";
 import { DeleteAppDialog, ScaleDialog } from "./Dialogs.js";
-import type { TabType } from "./types.js";
+import { TABS, type TabType } from "./types.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -76,7 +77,10 @@ export function AppDetail() {
 
 	const error = queryError?.message || null;
 
-	const [activeTab, setActiveTab] = useState<TabType>("overview");
+	const [searchParams, setSearchParams] = useSearchParams();
+	const tabParam = searchParams.get("tab");
+	const activeTab: TabType = TABS.find((tab) => tab === tabParam) ?? "overview";
+	const setActiveTab = (tab: TabType) => setSearchParams(tab === "overview" ? {} : { tab });
 
 	// Config vars query
 	const {
@@ -1183,11 +1187,7 @@ export function AppDetail() {
 	};
 
 	if (loading) {
-		return (
-			<div className="flex justify-center items-center py-12">
-				<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-tertiary" />
-			</div>
-		);
+		return <LoadingSkeleton rows={5} />;
 	}
 
 	if (error || !app) {
@@ -1450,56 +1450,56 @@ export function AppDetail() {
 				<nav className="flex space-x-4 min-w-max">
 					<button
 						onClick={() => setActiveTab("overview")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "overview" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "overview" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						Overview
 					</button>
 					<button
 						onClick={() => setActiveTab("config")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "config" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "config" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						Config
 					</button>
 					<button
 						onClick={() => setActiveTab("domains")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "domains" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "domains" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						Domains
 					</button>
 					<button
 						onClick={() => setActiveTab("logs")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "logs" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "logs" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						Logs
 					</button>
 					<button
 						onClick={() => setActiveTab("ssl")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "ssl" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "ssl" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						SSL
 					</button>
 					<button
 						onClick={() => setActiveTab("settings")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "settings" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "settings" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						Settings
 					</button>
 					<button
 						onClick={() => setActiveTab("git")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "git" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "git" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						Git
 					</button>
 					<button
 						onClick={() => setActiveTab("checks")}
-						className={`pb-2 px-2 border-b-2 ${activeTab === "checks" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground"}`}
+						className={`pb-2 px-2 border-b-2 ${activeTab === "checks" ? "border-tertiary text-tertiary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
 						type="button"
 					>
 						Checks

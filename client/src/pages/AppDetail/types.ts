@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
 
-export type TabType =
-	| "overview"
-	| "config"
-	| "domains"
-	| "logs"
-	| "ssl"
-	| "settings"
-	| "git"
-	| "checks";
+export const TABS = [
+	"overview",
+	"config",
+	"domains",
+	"logs",
+	"ssl",
+	"settings",
+	"git",
+	"checks",
+] as const;
+
+export type TabType = (typeof TABS)[number];
 
 export interface ScaleChange {
 	processType: string;

@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { formatDateTime } from "@/lib/utils.js";
 import { statusBadgeClass, statusDotClass } from "@/lib/status-styles.js";
 import type { App } from "../lib/schemas.js";
 
 export function AppsTable({ apps }: { apps: App[] }) {
+	const navigate = useNavigate();
 	return (
 		<div className="overflow-x-auto">
 			<table className="data-table">
@@ -19,7 +20,11 @@ export function AppsTable({ apps }: { apps: App[] }) {
 					{apps.map((app) => (
 						<tr
 							key={app.name}
-							className="border-b border-border last:border-0 hover:bg-accent/50 transition-colors"
+							className="cursor-pointer transition-colors [@media(hover:hover)]:hover:bg-accent/50"
+							onClick={(event) => {
+								if ((event.target as HTMLElement).closest("a, button")) return;
+								navigate(`/apps/${app.name}`);
+							}}
 						>
 							<td>
 								<Link
