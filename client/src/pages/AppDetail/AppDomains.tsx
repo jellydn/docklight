@@ -60,24 +60,22 @@ export function AppDomains({
 					)}
 
 					{domains.length > 0 ? (
-						<table className="min-w-full divide-y divide-border">
+						<table className="data-table">
 							<thead>
 								<tr>
-									<th className="px-4 py-2 text-left text-sm font-medium text-foreground">
-										Domain
-									</th>
-									<th className="px-4 py-2">
+									<th>Domain</th>
+									<th>
 										<span className="sr-only">Actions</span>
 									</th>
 								</tr>
 							</thead>
-							<tbody className="divide-y divide-border">
+							<tbody>
 								{domains.map((domain) => (
 									<tr key={domain}>
-										<td className="px-4 py-2">
+										<td>
 											<code className="bg-muted px-2 py-1 rounded text-sm">{domain}</code>
 										</td>
-										<td className="px-4 py-2 text-right">
+										<td className="text-right">
 											{canModify && (
 												<Button
 													onClick={() => onRemove(domain)}

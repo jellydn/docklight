@@ -11,6 +11,7 @@ import {
 	UserAuditLogResultSchema,
 } from "../lib/schemas.js";
 import { alertBannerClass, badgeClass, statusBadgeClass } from "@/lib/status-styles.js";
+import { formatDateTime } from "@/lib/utils.js";
 import { Button } from "@/components/ui/button";
 
 type ExitCodeFilter = "all" | "success" | "error";
@@ -128,14 +129,6 @@ export function Audit() {
 		});
 	};
 
-	const formatTimestamp = (dateString: string) => {
-		const date = new Date(dateString);
-		if (Number.isNaN(date.getTime())) {
-			return "Invalid date";
-		}
-		return date.toLocaleString();
-	};
-
 	const getExitCodeBadge = (exitCode: number) => {
 		const label = exitCode === 0 ? "Success" : `Error (${exitCode})`;
 		return (
@@ -178,7 +171,7 @@ export function Audit() {
 
 	return (
 		<div>
-			<h1 className="text-2xl font-bold mb-6">Audit Logs</h1>
+			<h1 className="page-title mb-6">Audit Logs</h1>
 
 			{/* Tabs */}
 			<div className="border-b border-border mb-6">
@@ -273,21 +266,15 @@ export function Audit() {
 					) : (
 						<div className="bg-card rounded-lg border border-border overflow-hidden">
 							<div className="overflow-x-auto">
-								<table className="min-w-full divide-y divide-border">
-									<thead className="bg-muted/50">
+								<table className="data-table">
+									<thead>
 										<tr>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												Timestamp
-											</th>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												Command
-											</th>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												Exit Code
-											</th>
+											<th>Timestamp</th>
+											<th>Command</th>
+											<th>Exit Code</th>
 										</tr>
 									</thead>
-									<tbody className="bg-card divide-y divide-border">
+									<tbody>
 										{commandLogs.map((log) => (
 											<Fragment key={log.id}>
 												<tr
@@ -301,21 +288,19 @@ export function Audit() {
 														}
 													}}
 												>
-													<td className="px-4 py-3 whitespace-nowrap text-sm text-foreground">
-														{formatTimestamp(log.createdAt)}
+													<td className="whitespace-nowrap text-sm text-foreground">
+														{formatDateTime(log.createdAt)}
 													</td>
-													<td className="px-4 py-3 text-sm text-foreground">
+													<td className="text-sm text-foreground">
 														<code className="bg-muted px-2 py-1 rounded text-xs max-w-md block truncate">
 															{log.command}
 														</code>
 													</td>
-													<td className="px-4 py-3 whitespace-nowrap">
-														{getExitCodeBadge(log.exitCode)}
-													</td>
+													<td className="whitespace-nowrap">{getExitCodeBadge(log.exitCode)}</td>
 												</tr>
 												{expandedCommandRows.has(log.id) && (
 													<tr className="bg-muted/50">
-														<td colSpan={3} className="px-4 py-4">
+														<td colSpan={3}>
 															<div className="space-y-3">
 																<div>
 																	<h4 className="text-sm font-medium text-foreground mb-1">
@@ -422,27 +407,17 @@ export function Audit() {
 					) : (
 						<div className="bg-card rounded-lg border border-border overflow-hidden">
 							<div className="overflow-x-auto">
-								<table className="min-w-full divide-y divide-border">
-									<thead className="bg-muted/50">
+								<table className="data-table">
+									<thead>
 										<tr>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												Timestamp
-											</th>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												User ID
-											</th>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												Action
-											</th>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												Resource
-											</th>
-											<th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-												IP Address
-											</th>
+											<th>Timestamp</th>
+											<th>User ID</th>
+											<th>Action</th>
+											<th>Resource</th>
+											<th>IP Address</th>
 										</tr>
 									</thead>
-									<tbody className="bg-card divide-y divide-border">
+									<tbody>
 										{userLogs.map((log) => (
 											<Fragment key={log.id}>
 												<tr
@@ -456,25 +431,21 @@ export function Audit() {
 														}
 													}}
 												>
-													<td className="px-4 py-3 whitespace-nowrap text-sm text-foreground">
-														{formatTimestamp(log.createdAt)}
+													<td className="whitespace-nowrap text-sm text-foreground">
+														{formatDateTime(log.createdAt)}
 													</td>
-													<td className="px-4 py-3 whitespace-nowrap text-sm text-foreground">
+													<td className="whitespace-nowrap text-sm text-foreground">
 														{log.userId ?? "N/A"}
 													</td>
-													<td className="px-4 py-3 whitespace-nowrap">
-														{getActionBadge(log.action)}
-													</td>
-													<td className="px-4 py-3 text-sm text-foreground">
-														{log.resource ?? "N/A"}
-													</td>
-													<td className="px-4 py-3 whitespace-nowrap text-sm text-foreground">
+													<td className="whitespace-nowrap">{getActionBadge(log.action)}</td>
+													<td className="text-sm text-foreground">{log.resource ?? "N/A"}</td>
+													<td className="whitespace-nowrap text-sm text-foreground">
 														{log.ipAddress ?? "N/A"}
 													</td>
 												</tr>
 												{expandedUserRows.has(log.id) && (
 													<tr className="bg-muted/50">
-														<td colSpan={5} className="px-4 py-4">
+														<td colSpan={5}>
 															<div className="space-y-3">
 																<div>
 																	<h4 className="text-sm font-medium text-foreground mb-1">

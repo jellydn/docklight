@@ -69,7 +69,7 @@ function HealthMetricBar({ label, value, status }: HealthMetricBarProps) {
 		<div>
 			<div className="flex justify-between mb-1">
 				<span className="text-sm font-medium">{label}</span>
-				<span className="text-sm text-muted-foreground">{value.toFixed(1)}%</span>
+				<span className="text-sm text-muted-foreground tabular-nums">{value.toFixed(1)}%</span>
 			</div>
 			<div className="w-full bg-muted rounded-full h-2">
 				<div

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { GitInfo } from "@/lib/schemas.js";
-import { formatDeployTime } from "@/lib/utils.js";
+import { formatDateTime } from "@/lib/utils.js";
 import { alertBannerClass } from "@/lib/status-styles.js";
 
 interface AppGitProps {
@@ -85,7 +85,7 @@ export function AppGit({
 								{formatSha(gitInfo.sha)}
 							</code>
 						</InfoRow>
-						<InfoRow label="Last Deployed">{formatDeployTime(gitInfo.lastUpdatedAt)}</InfoRow>
+						<InfoRow label="Last Deployed">{formatDateTime(gitInfo.lastUpdatedAt)}</InfoRow>
 						{gitInfo.sourceImage && (
 							<InfoRow label="Source Image">
 								<code className="bg-muted px-2 py-0.5 rounded text-xs font-mono break-all">

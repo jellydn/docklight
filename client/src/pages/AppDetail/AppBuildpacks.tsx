@@ -50,28 +50,26 @@ export function AppBuildpacks({
 					{buildpacks.length > 0 ? (
 						<>
 							<div className="overflow-x-auto mb-4">
-								<table className="min-w-full divide-y divide-border">
+								<table className="data-table">
 									<thead>
 										<tr>
-											<th className="px-3 py-2 text-left text-sm font-medium text-foreground">#</th>
-											<th className="px-3 py-2 text-left text-sm font-medium text-foreground">
-												URL
-											</th>
-											<th className="px-3 py-2">
+											<th>#</th>
+											<th>URL</th>
+											<th>
 												<span className="sr-only">Actions</span>
 											</th>
 										</tr>
 									</thead>
-									<tbody className="divide-y divide-border">
+									<tbody>
 										{buildpacks.map((buildpack) => (
 											<tr key={buildpack.url}>
-												<td className="px-3 py-2 text-muted-foreground">{buildpack.index}</td>
-												<td className="px-3 py-2">
+												<td className="text-muted-foreground">{buildpack.index}</td>
+												<td>
 													<code className="bg-muted px-2 py-1 rounded text-sm">
 														{buildpack.url}
 													</code>
 												</td>
-												<td className="px-3 py-2 text-right">
+												<td className="text-right">
 													{canModify && (
 														<Button
 															variant="ghost"

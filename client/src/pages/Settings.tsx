@@ -98,7 +98,7 @@ export function Settings(): JSX.Element {
 
 	return (
 		<div>
-			<h1 className="text-2xl font-bold mb-6">Server Settings</h1>
+			<h1 className="page-title mb-6">Server Settings</h1>
 
 			{errorMessage && (
 				<div className="bg-destructive-surface border border-destructive/30 text-destructive-on-surface rounded-md p-4 mb-6">

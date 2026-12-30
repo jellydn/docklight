@@ -127,6 +127,12 @@
   .data-table th {
     @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:px-4 sm:py-3;
   }
+  .data-table thead tr {
+    @apply border-b border-border;
+  }
+  .data-table tbody tr {
+    @apply border-b border-border last:border-0;
+  }
   .data-table td {
     @apply px-3 py-2 sm:px-4 sm:py-3;
   }

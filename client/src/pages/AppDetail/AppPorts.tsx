@@ -67,32 +67,26 @@ export function AppPorts({
 
 						{ports.length > 0 ? (
 							<div className="overflow-x-auto mb-4">
-								<table className="min-w-full divide-y divide-border">
+								<table className="data-table">
 									<thead>
 										<tr>
-											<th className="px-3 py-2 text-left text-sm font-medium text-foreground">
-												Scheme
-											</th>
-											<th className="px-3 py-2 text-left text-sm font-medium text-foreground">
-												Host Port
-											</th>
-											<th className="px-3 py-2 text-left text-sm font-medium text-foreground">
-												Container Port
-											</th>
-											<th className="px-3 py-2">
+											<th>Scheme</th>
+											<th>Host Port</th>
+											<th>Container Port</th>
+											<th>
 												<span className="sr-only">Actions</span>
 											</th>
 										</tr>
 									</thead>
-									<tbody className="divide-y divide-border">
+									<tbody>
 										{ports.map((port) => (
 											<tr key={`${port.scheme}-${port.hostPort}-${port.containerPort}`}>
-												<td className="px-3 py-2">
+												<td>
 													<code className="bg-muted px-2 py-1 rounded text-sm">{port.scheme}</code>
 												</td>
-												<td className="px-3 py-2">{port.hostPort}</td>
-												<td className="px-3 py-2">{port.containerPort}</td>
-												<td className="px-3 py-2 text-right">
+												<td>{port.hostPort}</td>
+												<td>{port.containerPort}</td>
+												<td className="text-right">
 													{canModify && (
 														<Button
 															variant="ghost"

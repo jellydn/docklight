@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { z } from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
+import { AppsTable } from "@/components/AppsTable.js";
 import { CreateAppDialog } from "@/components/CreateAppDialog.js";
 import { ServerHealthCard } from "@/components/ServerHealthCard.js";
 import { useServerMaintenanceMutation } from "@/hooks/use-server-maintenance-mutation.js";
 import { apiFetch } from "../lib/api.js";
 import { useAuth } from "@/contexts/auth-context.js";
-import { formatDeployTime } from "@/lib/utils.js";
-import { statusBadgeClass, statusDotClass } from "@/lib/status-styles.js";
+import { formatDateTime } from "@/lib/utils.js";
 import { queryKeys } from "../lib/query-keys.js";
 import {
 	ServerHealthSchema,
@@ -74,15 +73,6 @@ export function Dashboard() {
 		void queryClient.invalidateQueries({ queryKey: queryKeys.apps.all });
 	};
 
-	const getStatusBadge = (status: string) => {
-		return (
-			<span className={statusBadgeClass(status)}>
-				<span className={`mr-1.5 h-1.5 w-1.5 rounded-full ${statusDotClass(status)}`} />
-				{status}
-			</span>
-		);
-	};
-
 	return (
 		<div>
 			<div className="page-header">
@@ -127,50 +117,7 @@ export function Dashboard() {
 						{(apps?.length ?? 0) === 0 ? (
 							<p className="text-muted-foreground text-sm py-8 text-center">No apps found</p>
 						) : (
-							<div className="overflow-x-auto -mx-4 sm:mx-0">
-								<table className="data-table">
-									<thead>
-										<tr className="border-b border-border">
-											<th>Name</th>
-											<th>Status</th>
-											<th>Domains</th>
-											<th>Last Deploy</th>
-										</tr>
-									</thead>
-									<tbody>
-										{(apps ?? []).map((app) => (
-											<tr
-												key={app.name}
-												className="border-b border-border last:border-0 hover:bg-accent/50 transition-colors"
-											>
-												<td className="py-3 px-4">
-													<Link
-														to={`/apps/${app.name}`}
-														className="text-tertiary hover:underline font-medium break-all"
-													>
-														{app.name}
-													</Link>
-												</td>
-												<td className="py-3 px-4">{getStatusBadge(app.status)}</td>
-												<td className="py-3 px-4 text-sm text-muted-foreground">
-													{app.domains.length > 0 ? (
-														<ul className="space-y-0.5">
-															{app.domains.map((domain) => (
-																<li key={domain}>{domain}</li>
-															))}
-														</ul>
-													) : (
-														<span className="text-muted-foreground/50">-</span>
-													)}
-												</td>
-												<td className="py-3 px-4 text-sm text-muted-foreground">
-													{formatDeployTime(app.lastDeployTime)}
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
-							</div>
+							<AppsTable apps={apps ?? []} />
 						)}
 					</div>
 
@@ -184,7 +131,7 @@ export function Dashboard() {
 									<div key={cmd.id} className="text-sm">
 										<div className="font-mono bg-muted p-3 rounded-md text-sm">{cmd.command}</div>
 										<div className="text-muted-foreground text-xs mt-1.5">
-											{new Date(cmd.createdAt).toLocaleString()}
+											{formatDateTime(cmd.createdAt)}
 										</div>
 									</div>
 								))}
