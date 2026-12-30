@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { useState } from "react";
 import { z } from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -214,11 +215,7 @@ export function Databases() {
 	};
 
 	if (isLoading) {
-		return (
-			<div className="flex justify-center items-center py-12">
-				<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-tertiary"></div>
-			</div>
-		);
+		return <LoadingSkeleton rows={5} />;
 	}
 
 	if (error) {
@@ -459,50 +456,38 @@ export function Databases() {
 				</p>
 			</ConfirmDialog>
 
-			{/* Destroy Confirmation Dialog */}
-			{showDestroyDialog && (
-				<div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-					<div className="bg-card rounded-lg border border-border p-6 max-w-md w-full">
-						<h2 className="text-lg font-semibold mb-4">Confirm Destroy</h2>
-						<p className="mb-2">
-							This action cannot be undone. Are you sure you want to destroy database{" "}
-							<strong>{pendingDestroyDb}</strong>?
-						</p>
-						<p className="mb-4 text-sm text-muted-foreground">Type the database name to confirm:</p>
-						<Input
-							type="text"
-							value={confirmDestroyName}
-							onChange={(e) => setConfirmDestroyName(e.target.value)}
-							placeholder={pendingDestroyDb}
-							className="w-full mb-4"
-							aria-label="Confirm database name"
-						/>
-						<div className="flex justify-end space-x-2">
-							<Button
-								type="button"
-								onClick={() => {
-									if (destroySubmitting) return;
-									setShowDestroyDialog(false);
-									setPendingDestroyDb("");
-									setConfirmDestroyName("");
-								}}
-								disabled={destroySubmitting}
-								variant="outline"
-							>
-								Cancel
-							</Button>
-							<Button
-								type="button"
-								onClick={confirmDestroyDatabase}
-								disabled={confirmDestroyName !== pendingDestroyDb || destroySubmitting}
-								variant="destructive"
-							>
-								{destroySubmitting ? "Destroying..." : "Destroy"}
-							</Button>
-						</div>
-					</div>
-				</div>
-			)}
+			<ConfirmDialog
+				visible={showDestroyDialog}
+				title="Destroy Database"
+				onClose={() => {
+					if (destroySubmitting) return;
+					setShowDestroyDialog(false);
+					setPendingDestroyDb("");
+					setConfirmDestroyName("");
+				}}
+				onConfirm={confirmDestroyDatabase}
+				confirmDisabled={confirmDestroyName !== pendingDestroyDb}
+				submitting={destroySubmitting}
+				submittingText="Destroying..."
+				confirmText="Destroy"
+				isDestructive
+			>
+				<p className="mb-4">
+					This action cannot be undone. The database <strong>{pendingDestroyDb}</strong> and all its
+					data will be permanently deleted.
+				</p>
+				<label htmlFor="confirmDestroyName" className="block text-sm font-medium mb-2">
+					Type <strong>{pendingDestroyDb}</strong> to confirm
+				</label>
+				<Input
+					id="confirmDestroyName"
+					type="text"
+					value={confirmDestroyName}
+					onChange={(e) => setConfirmDestroyName(e.target.value)}
+					placeholder={pendingDestroyDb}
+					aria-label="Confirm database name"
+				/>
+			</ConfirmDialog>
 		</div>
 	);
 }

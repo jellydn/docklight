@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
-import { useId } from "react";
-import { useNativeDialog } from "@/hooks/use-native-dialog.js";
-import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogTitle,
+} from "@/components/ui/dialog";
 
 interface ConfirmDialogProps {
 	visible: boolean;
@@ -29,34 +33,16 @@ export function ConfirmDialog({
 	isDestructive = false,
 	children,
 }: ConfirmDialogProps) {
-	const dialogRef = useNativeDialog({ open: visible, onClose });
-	const titleId = useId();
-
 	return (
-		<dialog
-			ref={dialogRef}
-			className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-card p-0 border border-border backdrop:bg-foreground/50"
-			aria-labelledby={titleId}
-		>
-			<div className="p-6">
-				<div className="flex justify-between items-start mb-4">
-					<h2
-						id={titleId}
-						className={`text-lg font-semibold ${isDestructive ? "text-destructive" : ""}`}
-					>
-						{title}
-					</h2>
-					<button
-						onClick={onClose}
-						className="text-muted-foreground hover:text-foreground"
-						type="button"
-						aria-label="Close dialog"
-					>
-						<X className="w-5 h-5" />
-					</button>
-				</div>
-				<div className="mb-6">{children}</div>
-				<div className="flex justify-end space-x-2">
+		<Dialog open={visible} onOpenChange={(open) => !open && onClose()}>
+			<DialogContent className="max-w-md bg-card">
+				<DialogTitle className={isDestructive ? "text-destructive" : undefined}>
+					{title}
+				</DialogTitle>
+				<DialogDescription asChild>
+					<div className="text-sm text-foreground">{children}</div>
+				</DialogDescription>
+				<DialogFooter className="gap-2">
 					<Button onClick={onClose} variant="outline" type="button">
 						Cancel
 					</Button>
@@ -68,8 +54,8 @@ export function ConfirmDialog({
 					>
 						{submitting ? submittingText : confirmText}
 					</Button>
-				</div>
-			</div>
-		</dialog>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
 	);
 }

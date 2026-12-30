@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { useState } from "react";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
@@ -31,11 +32,7 @@ export function Apps() {
 				{canCreateApp && <Button onClick={() => setCreateAppOpen(true)}>Create App</Button>}
 			</div>
 
-			{isLoading && (
-				<div className="flex justify-center items-center py-12">
-					<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-tertiary"></div>
-				</div>
-			)}
+			{isLoading && <LoadingSkeleton rows={5} />}
 
 			{error && <div className={`${alertBannerClass("error")} mb-6`}>{error.message}</div>}
 

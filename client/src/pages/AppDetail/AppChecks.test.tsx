@@ -47,7 +47,7 @@ describe("AppChecks", () => {
 		it("should render loading spinner when loading is true", () => {
 			render(<AppChecks {...defaultProps} checksReport={null} loading={true} />);
 
-			const spinner = document.querySelector(".animate-spin");
+			const spinner = screen.getByRole("status", { name: "Loading" });
 			expect(spinner).toBeInTheDocument();
 		});
 	});

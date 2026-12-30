@@ -34,21 +34,19 @@ describe("ConfirmDialog", () => {
 			expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
 		});
 
-		it("should render Close X button with aria-label", () => {
+		it("should render a Close button", () => {
 			render(<ConfirmDialog {...defaultProps} />);
-			expect(screen.getByRole("button", { name: "Close dialog" })).toBeInTheDocument();
+			expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
 		});
 
 		it("should show dialog as open when visible is true", () => {
 			render(<ConfirmDialog {...defaultProps} visible={true} />);
-			const dialog = document.querySelector("dialog");
-			expect(dialog).toHaveAttribute("open");
+			expect(screen.getByRole("dialog")).toBeInTheDocument();
 		});
 
 		it("should not show dialog as open when visible is false", () => {
 			render(<ConfirmDialog {...defaultProps} visible={false} />);
-			const dialog = document.querySelector("dialog");
-			expect(dialog).not.toHaveAttribute("open");
+			expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 		});
 
 		it("should render custom children as ReactNode", () => {
@@ -138,11 +136,11 @@ describe("ConfirmDialog", () => {
 			expect(onClose).toHaveBeenCalledTimes(1);
 		});
 
-		it("should call onClose when Close dialog button is clicked", async () => {
+		it("should call onClose when the Close button is clicked", async () => {
 			const user = userEvent.setup();
 			const onClose = vi.fn();
 			render(<ConfirmDialog {...defaultProps} onClose={onClose} />);
-			await user.click(screen.getByRole("button", { name: "Close dialog" }));
+			await user.click(screen.getByRole("button", { name: "Close" }));
 			expect(onClose).toHaveBeenCalledTimes(1);
 		});
 
@@ -176,16 +174,9 @@ describe("ConfirmDialog", () => {
 	describe("theme token CSS classes", () => {
 		it("should use bg-card for dialog background (not bg-white)", () => {
 			render(<ConfirmDialog {...defaultProps} />);
-			const dialog = document.querySelector("dialog");
-			expect(dialog?.className).toContain("bg-card");
-			expect(dialog?.className).not.toContain("bg-white");
-		});
-
-		it("should use text-muted-foreground for close button (not text-gray-500)", () => {
-			render(<ConfirmDialog {...defaultProps} />);
-			const closeButton = screen.getByRole("button", { name: "Close dialog" });
-			expect(closeButton.className).toContain("text-muted-foreground");
-			expect(closeButton.className).not.toContain("text-gray-500");
+			const dialog = screen.getByRole("dialog");
+			expect(dialog.className).toContain("bg-card");
+			expect(dialog.className).not.toContain("bg-white");
 		});
 
 		it("Cancel button should use hover:bg-accent (not hover:bg-gray-100)", () => {

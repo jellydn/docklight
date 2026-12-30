@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { Trash2 } from "lucide-react";
 import type { Buildpack } from "../../lib/schemas.js";
 import { Button } from "@/components/ui/button";
@@ -40,9 +41,7 @@ export function AppBuildpacks({
 			<h2 className="text-lg font-semibold mb-4">Buildpacks</h2>
 
 			{loading ? (
-				<div className="flex justify-center py-8">
-					<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-tertiary" />
-				</div>
+				<LoadingSkeleton rows={3} />
 			) : error ? (
 				<div className={alertBannerClass("error")}>{error}</div>
 			) : (

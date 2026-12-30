@@ -176,7 +176,7 @@ describe("Dashboard", () => {
 			</MemoryRouter>
 		);
 
-		const spinner = document.querySelector(".animate-spin");
+		const spinner = screen.getByRole("status", { name: "Loading" });
 		expect(spinner).toBeInTheDocument();
 	});
 
@@ -547,62 +547,59 @@ describe("Dashboard", () => {
 				stderr: "",
 			},
 		},
-	])("should confirm $buttonLabel, call endpoint, and refresh data", async ({
-		buttonLabel,
-		confirmLabel,
-		endpoint,
-		successToast,
-		response,
-	}) => {
-		const user = userEvent.setup();
-		let healthFetchCount = 0;
-		let commandsFetchCount = 0;
+	])(
+		"should confirm $buttonLabel, call endpoint, and refresh data",
+		async ({ buttonLabel, confirmLabel, endpoint, successToast, response }) => {
+			const user = userEvent.setup();
+			let healthFetchCount = 0;
+			let commandsFetchCount = 0;
 
-		apiFetchMock.mockImplementation(
-			(fetchEndpoint: string, _schema?: unknown, options?: RequestInit) => {
-				if (fetchEndpoint === endpoint && options?.method === "POST") {
-					return Promise.resolve(response);
+			apiFetchMock.mockImplementation(
+				(fetchEndpoint: string, _schema?: unknown, options?: RequestInit) => {
+					if (fetchEndpoint === endpoint && options?.method === "POST") {
+						return Promise.resolve(response);
+					}
+					if (fetchEndpoint === "/server/health") {
+						healthFetchCount++;
+						return Promise.resolve(mockHealth);
+					}
+					if (fetchEndpoint === "/apps") return Promise.resolve(mockApps);
+					if (fetchEndpoint === "/commands?limit=20") {
+						commandsFetchCount++;
+						return Promise.resolve(mockCommands);
+					}
+					return Promise.reject(new Error("Unknown endpoint"));
 				}
-				if (fetchEndpoint === "/server/health") {
-					healthFetchCount++;
-					return Promise.resolve(mockHealth);
-				}
-				if (fetchEndpoint === "/apps") return Promise.resolve(mockApps);
-				if (fetchEndpoint === "/commands?limit=20") {
-					commandsFetchCount++;
-					return Promise.resolve(mockCommands);
-				}
-				return Promise.reject(new Error("Unknown endpoint"));
-			}
-		);
-
-		renderWithQueryClient(
-			<MemoryRouter>
-				<Dashboard />
-			</MemoryRouter>
-		);
-
-		await waitFor(() => {
-			expect(screen.getByRole("button", { name: buttonLabel })).toBeInTheDocument();
-		});
-
-		const initialHealthFetches = healthFetchCount;
-		const initialCommandsFetches = commandsFetchCount;
-
-		await user.click(screen.getByRole("button", { name: buttonLabel }));
-		await user.click(screen.getByRole("button", { name: confirmLabel }));
-
-		await waitFor(() => {
-			expect(apiFetchMock).toHaveBeenCalledWith(
-				endpoint,
-				expect.anything(),
-				expect.objectContaining({ method: "POST" })
 			);
-			expect(mockToastContext.addToast).toHaveBeenCalledWith("success", successToast);
-			expect(healthFetchCount).toBeGreaterThan(initialHealthFetches);
-			expect(commandsFetchCount).toBeGreaterThan(initialCommandsFetches);
-		});
-	});
+
+			renderWithQueryClient(
+				<MemoryRouter>
+					<Dashboard />
+				</MemoryRouter>
+			);
+
+			await waitFor(() => {
+				expect(screen.getByRole("button", { name: buttonLabel })).toBeInTheDocument();
+			});
+
+			const initialHealthFetches = healthFetchCount;
+			const initialCommandsFetches = commandsFetchCount;
+
+			await user.click(screen.getByRole("button", { name: buttonLabel }));
+			await user.click(screen.getByRole("button", { name: confirmLabel }));
+
+			await waitFor(() => {
+				expect(apiFetchMock).toHaveBeenCalledWith(
+					endpoint,
+					expect.anything(),
+					expect.objectContaining({ method: "POST" })
+				);
+				expect(mockToastContext.addToast).toHaveBeenCalledWith("success", successToast);
+				expect(healthFetchCount).toBeGreaterThan(initialHealthFetches);
+				expect(commandsFetchCount).toBeGreaterThan(initialCommandsFetches);
+			});
+		}
+	);
 
 	it("should show error toast when purge cache fails", async () => {
 		const user = userEvent.setup();

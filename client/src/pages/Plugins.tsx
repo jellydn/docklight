@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from "@/components/LoadingSkeleton.js";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { apiFetch } from "../lib/api.js";
@@ -16,11 +17,7 @@ export function Plugins() {
 	});
 
 	if (isLoading) {
-		return (
-			<div className="flex justify-center items-center py-12">
-				<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-tertiary"></div>
-			</div>
-		);
+		return <LoadingSkeleton rows={5} />;
 	}
 
 	if (error) {

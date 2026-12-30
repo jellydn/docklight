@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import type { z } from "zod";
 import { apiFetch } from "../lib/api.js";
@@ -61,27 +62,40 @@ function useAuditLog<T>({
 	};
 }
 
-/**
- * Hook for managing audit logs with filter support
- * @example
- * const { logs, filters, setFilter, resetFilters } = useAuditLogWithFilters({
- *   fetchUrl: "/audit/logs",
- *   schema: AuditLogResultSchema,
- *   fetchDeps: [],
- * });
- * // Initialize filters on component mount
- * useEffect(() => {
- *   if (Object.keys(filters).length === 0) {
- *     resetFilters(defaultFilters);
- *   }
- * }, [filters, resetFilters]);
- */
+interface UseAuditLogWithFiltersParams<T, F> extends UseAuditLogParams<T> {
+	defaultFilters: F;
+	paramPrefix: string;
+}
+
 export function useAuditLogWithFilters<T, F extends Record<string, string>>({
 	fetchUrl,
 	schema,
 	fetchDeps,
-}: UseAuditLogParams<T>) {
-	const [filters, setFilters] = useState<F>({} as F);
+	defaultFilters,
+	paramPrefix,
+}: UseAuditLogWithFiltersParams<T, F>) {
+	const [searchParams, setSearchParams] = useSearchParams();
+	const filters = Object.fromEntries(
+		Object.entries(defaultFilters).map(([key, fallback]) => [
+			key,
+			searchParams.get(`${paramPrefix}.${key}`) ?? fallback,
+		])
+	) as F;
+
+	const writeFilters = (next: F) => {
+		setSearchParams(
+			(prev) => {
+				const params = new URLSearchParams(prev);
+				for (const [key, value] of Object.entries(next)) {
+					const name = `${paramPrefix}.${key}`;
+					if (value && value !== defaultFilters[key]) params.set(name, value);
+					else params.delete(name);
+				}
+				return params;
+			},
+			{ replace: true }
+		);
+	};
 	const [offset, setOffset] = useState(0);
 
 	// Build query string from filters
@@ -104,12 +118,12 @@ export function useAuditLogWithFilters<T, F extends Record<string, string>>({
 	});
 
 	const setFilter = <K extends keyof F>(key: K, value: F[K]) => {
-		setFilters((prev) => ({ ...prev, [key]: value }));
+		writeFilters({ ...filters, [key]: value });
 		setOffset(0); // Reset to first page when filter changes
 	};
 
-	const resetFilters = (defaultFilters: F) => {
-		setFilters(defaultFilters);
+	const resetFilters = () => {
+		writeFilters(defaultFilters);
 		setOffset(0);
 	};
 

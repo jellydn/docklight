@@ -82,7 +82,7 @@ describe("Apps", () => {
 			</MemoryRouter>
 		);
 
-		const spinner = document.querySelector(".animate-spin");
+		const spinner = screen.getByRole("status", { name: "Loading" });
 		expect(spinner).toBeInTheDocument();
 	});
 
