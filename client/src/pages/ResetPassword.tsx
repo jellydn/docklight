@@ -81,7 +81,6 @@ export function ResetPassword(): JSX.Element {
 								type="password"
 								value={password}
 								onChange={(e) => setPassword(e.target.value)}
-								className="w-full"
 								required
 								autoComplete="new-password"
 							/>
@@ -95,7 +94,6 @@ export function ResetPassword(): JSX.Element {
 								type="password"
 								value={confirmPassword}
 								onChange={(e) => setConfirmPassword(e.target.value)}
-								className="w-full"
 								required
 								autoComplete="new-password"
 							/>

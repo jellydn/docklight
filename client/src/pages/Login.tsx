@@ -121,7 +121,6 @@ export function Login(): JSX.Element {
 									type="text"
 									value={username}
 									onChange={(e) => setUsername(e.target.value)}
-									className="w-full"
 									required
 									autoComplete="username"
 								/>
@@ -135,7 +134,6 @@ export function Login(): JSX.Element {
 									type="password"
 									value={password}
 									onChange={(e) => setPassword(e.target.value)}
-									className="w-full"
 									required
 									autoComplete="current-password"
 								/>
@@ -149,7 +147,6 @@ export function Login(): JSX.Element {
 										id="two-factor-code"
 										value={twoFactorCode}
 										onChange={(event) => setTwoFactorCode(event.target.value)}
-										className="w-full"
 										required
 										autoComplete="one-time-code"
 									/>
@@ -199,7 +196,6 @@ export function Login(): JSX.Element {
 									type="email"
 									value={resetEmail}
 									onChange={(e) => setResetEmail(e.target.value)}
-									className="w-full"
 									required
 									autoComplete="email"
 								/>

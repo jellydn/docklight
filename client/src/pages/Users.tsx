@@ -170,7 +170,6 @@ export function Users() {
 									type="text"
 									value={newUsername}
 									onChange={(e) => setNewUsername(e.target.value)}
-									className="w-full"
 									required
 									autoComplete="off"
 								/>
@@ -184,7 +183,6 @@ export function Users() {
 									type="email"
 									value={newEmail}
 									onChange={(e) => setNewEmail(e.target.value)}
-									className="w-full"
 									autoComplete="email"
 									placeholder="you@example.com"
 								/>
@@ -198,7 +196,6 @@ export function Users() {
 									type="password"
 									value={newPassword}
 									onChange={(e) => setNewPassword(e.target.value)}
-									className="w-full"
 									required
 									autoComplete="new-password"
 								/>
@@ -211,7 +208,6 @@ export function Users() {
 									id="new-role"
 									value={newRole}
 									onChange={(e) => setNewRole(e.target.value as UserRole)}
-									className="w-full"
 								>
 									{ROLES.filter((r) => role === "admin" || r !== "admin").map((r) => (
 										<option key={r} value={r}>
