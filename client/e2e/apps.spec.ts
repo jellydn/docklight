@@ -143,9 +143,9 @@ test.describe("App lifecycle", () => {
     await page.getByRole("button", { name: "Delete App" }).click();
 
     await expect(
-      page.getByRole("heading", { name: "Delete App" }),
+      page.getByRole("dialog").getByRole("heading", { name: "Delete App" }),
     ).toBeVisible();
-    await expect(page.getByText(/permanently deleted/i)).toBeVisible();
+    await expect(page.getByRole("dialog").getByText(/permanently deleted/i)).toBeVisible();
   });
 
   test("should delete an app successfully", async ({ page }) => {
