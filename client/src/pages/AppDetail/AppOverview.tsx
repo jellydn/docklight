@@ -33,18 +33,33 @@ export function AppOverview({
 	return (
 		<div className="bg-card rounded-lg border border-border p-6">
 			<h2 className="text-lg font-semibold mb-4">Overview</h2>
-			<div className="space-y-4">
-				<div>
-					<strong className="text-foreground">Git Remote:</strong>{" "}
-					<code className="bg-muted px-2 py-1 rounded text-sm">{app.gitRemote || "-"}</code>
-				</div>
-				<div className="mt-4 p-4 bg-muted/50 rounded-lg border">
-					<p className="text-sm font-medium mb-3 text-foreground">Manual Deployment</p>
+			<div className="space-y-8">
+				<dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
+					<dt className="text-muted-foreground">Git remote</dt>
+					<dd>
+						<code className="font-mono">{app.gitRemote || "-"}</code>
+					</dd>
+					<dt className="text-muted-foreground">Domains</dt>
+					<dd>
+						{app.domains.length > 0 ? (
+							<ul>
+								{app.domains.map((domain) => (
+									<li key={domain}>{domain}</li>
+								))}
+							</ul>
+						) : (
+							<span className="text-muted-foreground">No domains</span>
+						)}
+					</dd>
+				</dl>
+
+				<section>
+					<h3 className="text-base font-semibold mb-3">Manual deployment</h3>
 					<div className="space-y-3 text-sm">
 						<div>
 							<p className="text-muted-foreground mb-1">1. Add the Dokku remote:</p>
 							<div className="flex items-center gap-2">
-								<code className="flex-1 bg-card px-3 py-2 rounded border text-xs break-all font-mono">
+								<code className="flex-1 bg-muted px-3 py-2 rounded-md text-xs break-all font-mono">
 									git remote add dokku dokku@{hostname}:{app.name}
 								</code>
 								<Button
@@ -62,7 +77,7 @@ export function AppOverview({
 						<div>
 							<p className="text-muted-foreground mb-1">2. Push your code:</p>
 							<div className="flex items-center gap-2">
-								<code className="flex-1 bg-card px-3 py-2 rounded border text-xs font-mono">
+								<code className="flex-1 bg-muted px-3 py-2 rounded-md text-xs font-mono">
 									git push dokku main
 								</code>
 								<Button
@@ -78,34 +93,23 @@ export function AppOverview({
 							</div>
 						</div>
 					</div>
-				</div>
-				<div>
-					<strong className="text-foreground">Domains:</strong>
-					{app.domains.length > 0 ? (
-						<ul className="list-disc list-inside ml-4">
-							{app.domains.map((domain) => (
-								<li key={domain}>{domain}</li>
-							))}
-						</ul>
-					) : (
-						<span className="text-muted-foreground/60">No domains</span>
-					)}
-				</div>
-				<div>
-					<strong className="text-foreground">Processes:</strong>
+				</section>
+
+				<section>
+					<h3 className="text-base font-semibold mb-3">Processes</h3>
 					{Object.keys(app.processes).length > 0 ? (
-						<div className="mt-4">
-							<div className="space-y-3">
+						<>
+							<div className="space-y-3 text-sm">
 								{Object.entries(app.processes).map(([type, count]) => (
-									<div key={type} className="flex items-center space-x-4">
+									<div key={type} className="flex flex-wrap items-center gap-x-6 gap-y-2">
 										<div className="w-32 font-medium">{type}</div>
-										<div className="flex items-center space-x-2">
-											<span className="text-muted-foreground">Current:</span>
-											<span className="font-mono">{count}</span>
+										<div className="flex items-center gap-2 whitespace-nowrap">
+											<span className="text-muted-foreground">Current</span>
+											<span className="font-mono tabular-nums">{count}</span>
 										</div>
 										{canModify && app.canScale && (
-											<div className="flex items-center space-x-2">
-												<span className="text-muted-foreground">Scale to:</span>
+											<div className="flex items-center gap-2 whitespace-nowrap">
+												<span className="text-muted-foreground">Scale to</span>
 												<Input
 													type="number"
 													min="0"
@@ -121,33 +125,32 @@ export function AppOverview({
 								))}
 							</div>
 							{canModify && app.canScale && Object.keys(scaleChanges).length > 0 && (
-								<div className="mt-4">
-									<Button onClick={onApplyScale} type="button">
-										Apply Scaling
-									</Button>
-								</div>
+								<Button onClick={onApplyScale} type="button" className="mt-4">
+									Apply Scaling
+								</Button>
 							)}
-						</div>
+						</>
 					) : (
-						<span className="text-muted-foreground/60">No processes running</span>
+						<p className="text-sm text-muted-foreground">No processes running</p>
 					)}
-				</div>
+				</section>
 
 				{canDelete && (
-					<div className="mt-8 pt-6 border-t border-destructive/20">
-						<div className="rounded-lg border border-destructive/30 p-4 bg-destructive-surface">
-							<h3 className="text-lg font-semibold text-destructive-on-surface mb-2">
-								Danger Zone
-							</h3>
-							<p className="text-sm text-destructive-on-surface mb-4">
-								Deleting an app is irreversible. All data, logs, and configurations will be
-								permanently removed.
-							</p>
-							<Button onClick={onDeleteApp} variant="destructive" type="button">
-								Delete App
-							</Button>
-						</div>
-					</div>
+					<section className="pt-6 border-t border-border">
+						<h3 className="text-base font-semibold mb-1">Delete app</h3>
+						<p className="text-sm text-muted-foreground mb-4">
+							Deleting an app is irreversible. All data, logs, and configurations will be
+							permanently removed.
+						</p>
+						<Button
+							onClick={onDeleteApp}
+							variant="outline"
+							className="text-destructive hover:text-destructive"
+							type="button"
+						>
+							Delete App
+						</Button>
+					</section>
 				)}
 			</div>
 		</div>

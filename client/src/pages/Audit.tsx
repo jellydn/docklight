@@ -242,10 +242,20 @@ export function Audit() {
 
 					{isAdmin && (
 						<div className="flex gap-2 mb-4">
-							<Button onClick={() => handleExport("commands", "json")} type="button">
+							<Button
+								onClick={() => handleExport("commands", "json")}
+								variant="outline"
+								size="sm"
+								type="button"
+							>
 								Export JSON
 							</Button>
-							<Button onClick={() => handleExport("commands", "csv")} type="button">
+							<Button
+								onClick={() => handleExport("commands", "csv")}
+								variant="outline"
+								size="sm"
+								type="button"
+							>
 								Export CSV
 							</Button>
 						</div>
@@ -379,10 +389,20 @@ export function Audit() {
 
 					{isAdmin && (
 						<div className="flex gap-2 mb-4">
-							<Button onClick={() => handleExport("users", "json")} type="button">
+							<Button
+								onClick={() => handleExport("users", "json")}
+								variant="outline"
+								size="sm"
+								type="button"
+							>
 								Export JSON
 							</Button>
-							<Button onClick={() => handleExport("users", "csv")} type="button">
+							<Button
+								onClick={() => handleExport("users", "csv")}
+								variant="outline"
+								size="sm"
+								type="button"
+							>
 								Export CSV
 							</Button>
 						</div>

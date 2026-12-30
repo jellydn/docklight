@@ -22,27 +22,23 @@ export function AppDetailHeader({
 			{canModify && (
 				<div className="flex flex-wrap gap-2 w-full sm:w-auto">
 					{status === "running" && (
-						<Button
-							onClick={onStop}
-							className="bg-warning text-warning-foreground hover:bg-warning/90"
-							type="button"
-						>
+						<Button onClick={onStop} variant="outline" type="button">
 							Stop
 						</Button>
 					)}
 					{status === "stopped" && (
-						<Button
-							onClick={onStart}
-							className="bg-success text-success-foreground hover:bg-success/90"
-							type="button"
-						>
+						<Button onClick={onStart} type="button">
 							Start
 						</Button>
 					)}
-					<Button onClick={onRestart} type="button">
+					<Button
+						onClick={onRestart}
+						variant={status === "stopped" ? "outline" : "default"}
+						type="button"
+					>
 						Restart
 					</Button>
-					<Button onClick={onRebuild} variant="secondary" type="button">
+					<Button onClick={onRebuild} variant="outline" type="button">
 						Rebuild
 					</Button>
 				</div>

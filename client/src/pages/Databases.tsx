@@ -317,60 +317,69 @@ export function Databases() {
 				Object.entries(groupedDatabases).map(([plugin, dbs]) => (
 					<div key={plugin} className="bg-card rounded-lg border border-border p-6 mb-6">
 						<h2 className="text-lg font-semibold mb-4 capitalize">{plugin} Databases</h2>
-						{dbs.map((db) => (
-							<div key={db.name} className="border border-border rounded-md p-4 mb-4">
-								<div className="space-y-2">
-									<div>
-										<strong className="text-foreground">Name:</strong>{" "}
-										<code className="bg-muted px-2 py-1 rounded text-sm">{db.name}</code>
-									</div>
-									<div>
-										<strong className="text-foreground">Plugin:</strong> {db.plugin}
-									</div>
-									<div>
-										<strong className="text-foreground">Linked Apps:</strong>
-										{db.linkedApps.length > 0 ? (
-											<ul className="list-disc list-inside ml-4 mt-1">
-												{db.linkedApps.map((app) => (
-													<li key={app} className="flex items-center justify-between py-1">
-														<span>{app}</span>
-														{canAccess("databases", "update", db.name) && canModifyApp(app) && (
-															<Button
-																type="button"
-																onClick={() => handleUnlinkDatabase(db.name, app)}
-																variant="ghost"
-																size="sm"
-																className="ml-4 text-destructive hover:text-destructive"
-																title="Unlink"
-															>
-																Unlink
-															</Button>
-														)}
-													</li>
-												))}
-											</ul>
-										) : (
-											<span className="text-muted-foreground/60">No linked apps</span>
+						<div className="divide-y divide-border">
+							{dbs.map((db) => (
+								<section key={db.name} className="py-4 first:pt-0 last:pb-0">
+									<div className="flex items-center justify-between gap-4 mb-3">
+										<h3 className="font-mono text-base font-semibold break-all">{db.name}</h3>
+										{canAccess("databases", "delete", db.name) && (
+											<Button
+												type="button"
+												onClick={() => handleDestroyDatabase(db.name)}
+												variant="outline"
+												size="sm"
+												className="text-destructive hover:text-destructive"
+											>
+												Destroy Database
+											</Button>
 										)}
 									</div>
-									<div>
-										<strong className="text-foreground">Connection Info:</strong>
-										<button
-											type="button"
-											onClick={() => toggleConnectionVisibility(db.name)}
-											className="font-mono text-sm cursor-pointer hover:text-tertiary ml-2"
-										>
-											{visibleConnections.has(db.name) ? db.connectionInfo : "••••••••••••"}
-										</button>
-									</div>
+									<dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
+										<dt className="text-muted-foreground">Linked apps</dt>
+										<dd>
+											{db.linkedApps.length > 0 ? (
+												<ul className="space-y-1">
+													{db.linkedApps.map((app) => (
+														<li key={app} className="flex items-center justify-between gap-4">
+															<span>{app}</span>
+															{canAccess("databases", "update", db.name) && canModifyApp(app) && (
+																<Button
+																	type="button"
+																	onClick={() => handleUnlinkDatabase(db.name, app)}
+																	variant="ghost"
+																	size="sm"
+																	className="h-auto py-0 text-destructive hover:text-destructive"
+																	title="Unlink"
+																>
+																	Unlink
+																</Button>
+															)}
+														</li>
+													))}
+												</ul>
+											) : (
+												<span className="text-muted-foreground">No linked apps</span>
+											)}
+										</dd>
+										<dt className="text-muted-foreground">Connection info</dt>
+										<dd>
+											<button
+												type="button"
+												onClick={() => toggleConnectionVisibility(db.name)}
+												className="font-mono cursor-pointer hover:text-tertiary break-all text-left"
+											>
+												{visibleConnections.has(db.name) ? db.connectionInfo : "••••••••••••"}
+											</button>
+										</dd>
+									</dl>
 
 									{/* Link App Form */}
 									{canAccess("databases", "update", db.name) &&
 										apps.some((app) => canModifyApp(app.name)) && (
-											<div className="mt-4 pt-4 border-t border-border">
+											<div className="mt-4">
 												<div className="flex flex-col sm:flex-row gap-2">
-													<span className="text-sm font-medium text-foreground self-center">
-														Link App:
+													<span className="text-sm text-muted-foreground self-center">
+														Link app
 													</span>
 													<NativeSelect
 														value={linkDbName === db.name ? linkAppName : ""}
@@ -410,6 +419,7 @@ export function Databases() {
 													/>
 													<Button
 														type="button"
+														variant="outline"
 														onClick={handleLinkDatabase}
 														disabled={
 															linkAppName === "" || linkDbName !== db.name || linkSubmitting
@@ -420,22 +430,9 @@ export function Databases() {
 												</div>
 											</div>
 										)}
-
-									{/* Destroy Database Button */}
-									{canAccess("databases", "delete", db.name) && (
-										<div className="mt-4 pt-4 border-t border-border">
-											<Button
-												type="button"
-												onClick={() => handleDestroyDatabase(db.name)}
-												variant="destructive"
-											>
-												Destroy Database
-											</Button>
-										</div>
-									)}
-								</div>
-							</div>
-						))}
+								</section>
+							))}
+						</div>
 					</div>
 				))
 			)}
