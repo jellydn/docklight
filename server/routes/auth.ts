@@ -112,7 +112,7 @@ export function registerAuthRoutes(app: express.Application): void {
 				return;
 			}
 
-			if (process.env.NODE_ENV !== "production") {
+			if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
 				res.json({ success: true, resetToken: token, resetUrl });
 				return;
 			}

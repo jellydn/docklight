@@ -115,6 +115,25 @@ describe("auth routes", () => {
 		expect(createPasswordResetToken).toHaveBeenCalledOnce();
 	});
 
+	it("should not return the reset token when NODE_ENV is unset and email is not configured", async () => {
+		vi.stubEnv("NODE_ENV", "");
+		vi.mocked(getUserByEmail).mockReturnValue({
+			id: 1,
+			username: "alice",
+			email: "alice@example.com",
+			password_hash: "hash",
+			role: "admin",
+			createdAt: new Date().toISOString(),
+		});
+
+		const response = await request(createTestApp())
+			.post("/api/auth/forgot-password")
+			.send({ email: "alice@example.com" });
+
+		expect(response.status).toBe(200);
+		expect(response.body).toEqual({ success: true });
+	});
+
 	it("should send reset email through resend when configured", async () => {
 		vi.stubEnv("RESEND_API_KEY", "re_123");
 		vi.stubEnv("RESEND_FROM_EMAIL", "Docklight <no-reply@docklight.example.com>");
