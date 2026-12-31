@@ -168,6 +168,8 @@ cd server && bun run dev
 cd client && bun run dev
 ```
 
+The client proxies `/api` to `http://localhost:3001`. If you run the server on another port, for example `PORT=3099 bun run dev`, start the client with `DOCKLIGHT_API_URL=http://localhost:3099 bun run dev`.
+
 **First-time setup**: After starting the server, create an admin user:
 
 ```bash
