@@ -4,7 +4,7 @@ import http from "http";
 import path from "path";
 import pinoHttp from "pino-http";
 import { startAuditRotation, stopAuditRotation } from "./lib/audit-rotation.js";
-import { authMiddleware, requireScopedAppPermission } from "./lib/auth.js";
+import { authMiddleware, requireScopedAppPermission, USES_DEFAULT_JWT_SECRET } from "./lib/auth.js";
 import { logger } from "./lib/logger.js";
 import { sshPool } from "./lib/executor.js";
 import { setupLogStreaming } from "./lib/websocket.js";
@@ -103,8 +103,10 @@ app.get("/{*path}", (_req, res) => {
 const server = http.createServer(app);
 setupLogStreaming(server);
 
-server.listen(PORT, () => {
-	logger.info(`Docklight server running on port ${PORT}`);
+const HOST = USES_DEFAULT_JWT_SECRET ? "127.0.0.1" : undefined;
+
+server.listen({ port: Number(PORT), host: HOST }, () => {
+	logger.info(`Docklight server running on ${HOST ?? "all interfaces"}, port ${PORT}`);
 	startAuditRotation();
 });
 
