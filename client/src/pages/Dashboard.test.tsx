@@ -417,6 +417,7 @@ describe("Dashboard", () => {
 	it("should hide create app button for viewer role", async () => {
 		mockAuthState.role = "viewer";
 		mockAuthState.canModify = false;
+		mockAuthState.canCreateApp = false;
 
 		apiFetchMock.mockImplementation((endpoint: string) => {
 			if (endpoint === "/server/health") return Promise.resolve(mockHealth);
@@ -432,7 +433,7 @@ describe("Dashboard", () => {
 		);
 
 		await waitFor(() => {
-			expect(screen.getByText("Dashboard")).toBeInTheDocument();
+			expect(screen.getByText("Recent Activity")).toBeInTheDocument();
 		});
 
 		expect(screen.queryByText("Create App")).not.toBeInTheDocument();
