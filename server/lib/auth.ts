@@ -21,7 +21,8 @@ if (!IS_DEV_OR_TEST && !process.env.JWT_SECRET) {
 	throw new Error(error);
 }
 
-const JWT_SECRET = process.env.JWT_SECRET ?? DEFAULT_JWT_SECRET;
+export const USES_DEFAULT_JWT_SECRET = !process.env.JWT_SECRET;
+const JWT_SECRET = process.env.JWT_SECRET || DEFAULT_JWT_SECRET;
 
 export interface JWTPayload {
 	authenticated: boolean;
