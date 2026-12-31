@@ -20,7 +20,7 @@ import {
 } from "../lib/schemas.js";
 
 export function Dashboard() {
-	const { canModify } = useAuth();
+	const { canModify, canCreateApp } = useAuth();
 	const queryClient = useQueryClient();
 	const [createAppOpen, setCreateAppOpen] = useState(false);
 
@@ -105,7 +105,7 @@ export function Dashboard() {
 					<div className="bg-card rounded-lg border border-border p-4 sm:p-6 mb-6">
 						<div className="page-header mb-4">
 							<h2 className="text-lg font-semibold">Apps</h2>
-							{canModify && (
+							{canCreateApp && (
 								<Button size="sm" onClick={() => setCreateAppOpen(true)}>
 									Create App
 								</Button>
@@ -137,7 +137,7 @@ export function Dashboard() {
 					</div>
 				</>
 			)}
-			{canModify && (
+			{canCreateApp && (
 				<CreateAppDialog
 					open={createAppOpen}
 					onOpenChange={setCreateAppOpen}

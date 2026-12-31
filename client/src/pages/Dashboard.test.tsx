@@ -24,10 +24,16 @@ vi.mock("../lib/api.js", () => ({
 	apiFetch: vi.fn(),
 }));
 
-const mockAuthState: { role: string; loading: boolean; canModify: boolean } = {
+const mockAuthState: {
+	role: string;
+	loading: boolean;
+	canModify: boolean;
+	canCreateApp: boolean;
+} = {
 	role: "admin",
 	loading: false,
 	canModify: true,
+	canCreateApp: true,
 };
 
 vi.mock("../contexts/auth-context.js", () => ({
@@ -162,6 +168,7 @@ describe("Dashboard", () => {
 		vi.clearAllMocks();
 		mockAuthState.role = "admin";
 		mockAuthState.canModify = true;
+		mockAuthState.canCreateApp = true;
 		mockAuthState.loading = false;
 		const { apiFetch } = await import("../lib/api.js");
 		apiFetchMock = apiFetch as any;
@@ -358,9 +365,34 @@ describe("Dashboard", () => {
 		});
 	});
 
-	it("should hide create app button for viewer role", async () => {
+	it("should follow the apps:create permission for create app, not the role", async () => {
 		mockAuthState.role = "viewer";
 		mockAuthState.canModify = false;
+		mockAuthState.canCreateApp = true;
+
+		apiFetchMock.mockImplementation((endpoint: string) => {
+			if (endpoint === "/server/health") return Promise.resolve(mockCriticalHealth);
+			if (endpoint === "/apps") return Promise.resolve(mockApps);
+			if (endpoint === "/commands?limit=20") return Promise.resolve(mockCommands);
+			return Promise.reject(new Error("Unknown endpoint"));
+		});
+
+		renderWithQueryClient(
+			<MemoryRouter>
+				<Dashboard />
+			</MemoryRouter>
+		);
+
+		await waitFor(() => {
+			expect(screen.getByText("VPS status: Critical")).toBeInTheDocument();
+		});
+
+		expect(screen.getByRole("button", { name: "Create App" })).toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "Clean unused" })).not.toBeInTheDocument();
+	});
+
+	it("should hide create app button without the apps:create permission", async () => {
+		mockAuthState.canCreateApp = false;
 
 		apiFetchMock.mockImplementation((endpoint: string) => {
 			if (endpoint === "/server/health") return Promise.resolve(mockHealth);
@@ -376,7 +408,32 @@ describe("Dashboard", () => {
 		);
 
 		await waitFor(() => {
-			expect(screen.getByText("Dashboard")).toBeInTheDocument();
+			expect(screen.getByText("Recent Activity")).toBeInTheDocument();
+		});
+
+		expect(screen.queryByRole("button", { name: "Create App" })).not.toBeInTheDocument();
+	});
+
+	it("should hide create app button for viewer role", async () => {
+		mockAuthState.role = "viewer";
+		mockAuthState.canModify = false;
+		mockAuthState.canCreateApp = false;
+
+		apiFetchMock.mockImplementation((endpoint: string) => {
+			if (endpoint === "/server/health") return Promise.resolve(mockHealth);
+			if (endpoint === "/apps") return Promise.resolve(mockApps);
+			if (endpoint === "/commands?limit=20") return Promise.resolve(mockCommands);
+			return Promise.reject(new Error("Unknown endpoint"));
+		});
+
+		renderWithQueryClient(
+			<MemoryRouter>
+				<Dashboard />
+			</MemoryRouter>
+		);
+
+		await waitFor(() => {
+			expect(screen.getByText("Recent Activity")).toBeInTheDocument();
 		});
 
 		expect(screen.queryByText("Create App")).not.toBeInTheDocument();
